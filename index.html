@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio 2026 — Ahmad Izzul Haq | Interactive Designer Studio Workbench</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk, Silkscreen, Space Mono, Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        pixel: ['"Silkscreen"', 'monospace'],
+                        mono: ['"Space Mono"', 'monospace'],
+                        hand: ['"Caveat"', 'cursive'],
+                    },
+                    colors: {
+                        matBlue: '#1c4d8c',
+                        matDeep: '#133766',
+                        manila: '#cfa77b',
+                        manilaDark: '#b68c5e',
+                        paper: '#faf9f5',
+                        clipPink: '#ec4899',
+                        clipPurple: '#8b5cf6',
+                    },
+                    boxShadow: {
+                        'desk': '0 16px 32px -6px rgba(7, 20, 42, 0.48), 0 4px 10px -2px rgba(7, 20, 42, 0.25)',
+                        'desk-hover': '0 26px 48px -8px rgba(7, 20, 42, 0.58), 0 10px 20px -4px rgba(7, 20, 42, 0.32)',
+                        'sticker': '2px 5px 12px rgba(0, 0, 0, 0.32)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           1. CUTTING MAT BLUEPRINT WORKSPACE & RULER TICKS
+        ========================================================== */
+        body {
+            background-color: #1c4d8c;
+            background-image:
+                /* Grid Mayor 100px */
+                linear-gradient(to right, rgba(255, 255, 255, 0.24) 1.5px, transparent 1.5px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.24) 1.5px, transparent 1.5px),
+                /* Grid Minor 20px */
+                linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+            background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+            background-position: -1px -1px;
+            color: #0f172a;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease;
+        }
+
+        body.studio-night {
+            background-color: #0b1c36;
+        }
+
+        /* Penggaris Atas */
+        .ruler-bar {
+            height: 28px;
+            background-color: #123461;
+            border-bottom: 1.5px solid rgba(255, 255, 255, 0.35);
+            background-image:
+                repeating-linear-gradient(to right, rgba(255,255,255,0.8) 0, rgba(255,255,255,0.8) 1.5px, transparent 1.5px, transparent 50px),
+                repeating-linear-gradient(to right, rgba(255,255,255,0.32) 0, rgba(255,255,255,0.32) 1px, transparent 1px, transparent 10px);
+            background-size: 100% 15px, 100% 8px;
+            background-position: bottom left;
+            background-repeat: repeat-x;
+        }
+
+        /* Studio Desk Lamp Spotlight Overlay */
+        #studioLampOverlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 38;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            background: radial-gradient(
+                circle 340px at var(--lamp-x, 50vw) var(--lamp-y, 40vh),
+                rgba(254, 240, 138, 0.14) 0%,
+                rgba(15, 23, 42, 0.48) 55%,
+                rgba(4, 10, 24, 0.84) 100%
+            );
+        }
+        body.studio-night #studioLampOverlay {
+            opacity: 1;
+        }
+
+        /* =========================================================
+           2. SKETCH MARKER & CALIPER OVERLAY CANVASES
+        ========================================================== */
+        #sketchCanvas, #caliperCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 36;
+            pointer-events: none;
+        }
+        body.tool-sketch #sketchCanvas {
+            pointer-events: auto;
+            cursor: crosshair;
+        }
+        body.tool-measure #caliperCanvas {
+            pointer-events: auto;
+            cursor: cell;
+        }
+
+        /* =========================================================
+           3. TEKSTUR KERTAS, LOOSE-LEAF, SOBEKAN & WASHI TAPE
+        ========================================================== */
+        .loose-leaf {
+            background-color: #fbfaf6;
+            background-image:
+                linear-gradient(90deg, transparent 38px, #fda4af 38px, #fda4af 40px, transparent 40px),
+                repeating-linear-gradient(#fbfaf6 0px, #fbfaf6 27px, #dbeafe 28px);
+        }
+
+        .grid-notebook {
+            background-color: #fcfbf7;
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+
+        .ripped-paper {
+            background: #f8fafc;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+            clip-path: polygon(
+                1% 5%, 7% 0%, 16% 4%, 25% 1%, 36% 5%, 48% 0%, 60% 4%, 72% 1%, 84% 5%, 94% 1%, 99% 5%,
+                100% 25%, 98% 50%, 100% 75%, 98% 96%,
+                91% 100%, 79% 96%, 66% 100%, 53% 96%, 41% 100%, 28% 96%, 15% 100%, 4% 96%, 0% 98%,
+                2% 72%, 0% 48%, 2% 24%
+            );
+        }
+
+        .washi-tape {
+            background: rgba(253, 224, 71, 0.86);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.16);
+            border-left: 2px dashed rgba(161, 98, 7, 0.35);
+            border-right: 2px dashed rgba(161, 98, 7, 0.35);
+        }
+
+        .washi-tape-pink {
+            background: rgba(244, 114, 182, 0.82);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.16);
+            border-left: 2px dashed rgba(157, 23, 77, 0.35);
+            border-right: 2px dashed rgba(157, 23, 77, 0.35);
+        }
+
+        /* =========================================================
+           4. 3D FLIPPABLE LANYARD ID CARD
+        ========================================================== */
+        @keyframes lanyardSway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        .lanyard-swing {
+            transform-origin: top center;
+            animation: lanyardSway 6.5s ease-in-out infinite;
+        }
+        .lanyard-swing:hover {
+            animation-play-state: paused;
+        }
+        .id-flip-scene {
+            perspective: 1200px;
+        }
+        .id-flip-card {
+            position: relative;
+            width: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .id-flip-card.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .id-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .id-face-back {
+            transform: rotateY(180deg);
+        }
+
+        /* =========================================================
+           5. VECTOR BOUNDING BOX HERO MODES
+        ========================================================== */
+        .hero-pixel-fill {
+            color: #1d4ed8;
+            text-shadow: 3px 3px 0px #93c5fd;
+        }
+        .hero-pixel-wireframe {
+            color: transparent;
+            -webkit-text-stroke: 2px #1d4ed8;
+            text-shadow: none;
+        }
+        .hero-pixel-neon {
+            color: #facc15;
+            background: #0f172a;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.7);
+        }
+
+        /* =========================================================
+           6. MECHANICAL KEYCAPS 3D (TACTILE PRESS)
+        ========================================================== */
+        .keycap-btn {
+            position: relative;
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+            box-shadow:
+                0 6px 0 #0f172a,
+                0 11px 18px rgba(0,0,0,0.42);
+        }
+        .keycap-btn:active, .keycap-btn.key-pressed {
+            transform: translateY(5px);
+            box-shadow:
+                0 1px 0 #0f172a,
+                0 3px 6px rgba(0,0,0,0.35);
+        }
+        .keycap-btn.key-active-ring {
+            outline: 3px solid #fde047;
+            outline-offset: 3px;
+        }
+
+        /* =========================================================
+           7. BLENDER VIEWPORT MODES & LOUPE IN LIGHTBOX
+        ========================================================== */
+        .viewport-clay svg {
+            filter: grayscale(100%) contrast(1.15) brightness(1.15) sepia(18%);
+        }
+        .viewport-wireframe {
+            background-color: #050a14 !important;
+            background-image:
+                linear-gradient(to right, rgba(34, 197, 94, 0.18) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(34, 197, 94, 0.18) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        .viewport-wireframe svg * {
+            fill: rgba(16, 185, 129, 0.06) !important;
+            stroke: #4ade80 !important;
+            stroke-width: 1.6px !important;
+            stroke-dasharray: 3 1.5;
+        }
+
+        /* Desk Card Lift */
+        .desk-card {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+        }
+        .desk-card:hover {
+            transform: translateY(-6px) rotate(0deg) !important;
+            box-shadow: 0 26px 48px -8px rgba(7, 20, 42, 0.58);
+            z-index: 20;
+        }
+
+        .draggable-note {
+            touch-action: none;
+            user-select: none;
+            cursor: grab;
+        }
+        .draggable-note:active {
+            cursor: grabbing;
+            z-index: 32;
+        }
+
+        /* Print Mode */
+        @media print {
+            body { background: #ffffff !important; color: #000000 !important; }
+            .no-print, #sketchCanvas, #caliperCanvas, #studioLampOverlay { display: none !important; }
+            .desk-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; transform: none !important; }
+            .id-flip-card { transform: none !important; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-yellow-300 selection:text-slate-900 pb-28">
+
+    <!-- Studio Desk Lamp Spotlight Overlay -->
+    <div id="studioLampOverlay" class="no-print"></div>
+
+    <!-- Interactive Canvases: Sketch Marker & Caliper Measurement -->
+    <canvas id="sketchCanvas" class="no-print"></canvas>
+    <canvas id="caliperCanvas" class="no-print"></canvas>
+
+    <!-- Dekorasi Cutting Mat: Busur Derajat (Protractor) Kiri Atas -->
+    <svg viewBox="0 0 220 220" class="fixed top-7 left-0 w-44 h-44 sm:w-56 sm:h-56 text-white/15 pointer-events-none select-none z-0 no-print">
+        <path d="M0,0 L200,0 A200,200 0 0,1 0,200 Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M0,0 L150,0 A150,150 0 0,1 0,150 Z" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="0" y1="0" x2="180" y2="65" stroke="currentColor" stroke-width="1"/>
+        <line x1="0" y1="0" x2="141" y2="141" stroke="currentColor" stroke-width="1"/>
+        <line x1="0" y1="0" x2="65" y2="180" stroke="currentColor" stroke-width="1"/>
+        <text x="128" y="52" fill="currentColor" font-family="monospace" font-size="9" transform="rotate(20 128 52)">20°</text>
+        <text x="102" y="102" fill="currentColor" font-family="monospace" font-size="9" transform="rotate(45 102 102)">45°</text>
+        <text x="48" y="135" fill="currentColor" font-family="monospace" font-size="9" transform="rotate(70 48 135)">70°</text>
+    </svg>
+
+    <!-- Penggaris Atas & Live Coordinate HUD -->
+    <header class="ruler-bar w-full sticky top-0 z-40 flex items-center justify-between px-3 sm:px-6 text-[10px] font-mono text-white/90 select-none no-print">
+        <div class="flex items-center gap-4 sm:gap-8">
+            <span class="font-bold text-yellow-300">0 mm</span>
+            <span class="hidden sm:inline">50</span>
+            <span class="hidden md:inline">100</span>
+            <span class="hidden lg:inline">150</span>
+            <span class="hidden xl:inline">200</span>
+        </div>
+
+        <div class="flex items-center gap-2 bg-slate-950/85 px-3 py-0.5 rounded border border-white/20 text-[10px]">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="activeToolBadge" class="text-yellow-300 font-bold">[V] SELECT</span>
+            <span class="text-slate-500">|</span>
+            <span id="cursorCoords" class="text-cyan-300">X:000 Y:000</span>
+        </div>
+
+        <div class="flex items-center gap-4 sm:gap-8">
+            <span class="hidden md:inline">250</span>
+            <span class="hidden sm:inline">300</span>
+            <span>SURABAYA • ID</span>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         FLOATING STUDIO TOOLBAR (DOCK ALAT DESAINER)
+    ========================================================== -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-3xl no-print">
+        <div class="bg-slate-950/92 backdrop-blur-md text-white px-2.5 sm:px-4 py-2 rounded-2xl shadow-2xl border border-white/20 flex flex-wrap items-center justify-between gap-2">
+            
+            <!-- 3 Tool Utama: [V] Select, [P] Sketch Marker, [M] Caliper -->
+            <div class="flex items-center gap-1 sm:gap-1.5">
+                <button id="btnToolSelect" onclick="setStudioTool('select')" title="Mode Pilih & Interaksi [V]" class="studio-tool-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center gap-1.5 shadow transition">
+                    <span>↖</span>
+                    <span class="hidden sm:inline">Select</span>
+                    <span class="font-mono text-[10px] bg-black/30 px-1 rounded">V</span>
+                </button>
+
+                <button id="btnToolSketch" onclick="setStudioTool('sketch')" title="Coret-coret Sketsa di Meja [P]" class="studio-tool-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-xs flex items-center gap-1.5 transition">
+                    <span>✎</span>
+                    <span class="hidden sm:inline">Marker</span>
+                    <span class="font-mono text-[10px] bg-black/30 px-1 rounded">P</span>
+                </button>
+
+                <button id="btnToolMeasure" onclick="setStudioTool('measure')" title="Ukur Jarak Objek (Caliper) [M]" class="studio-tool-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-xs flex items-center gap-1.5 transition">
+                    <span>📏</span>
+                    <span class="hidden sm:inline">Caliper</span>
+                    <span class="font-mono text-[10px] bg-black/30 px-1 rounded">M</span>
+                </button>
+            </div>
+
+            <!-- Sub-Bar Warna Tinta (Muncul saat Marker Aktif) -->
+            <div id="sketchColorBar" class="hidden items-center gap-1.5 bg-slate-900 px-2.5 py-1 rounded-xl border border-white/15">
+                <button onclick="setMarkerColor('#38bdf8')" title="Cyan Blueprint" class="w-4 h-4 rounded-full bg-sky-400 ring-2 ring-white"></button>
+                <button onclick="setMarkerColor('#facc15')" title="Kuning Stabilo" class="w-4 h-4 rounded-full bg-yellow-400 hover:scale-110 transition"></button>
+                <button onclick="setMarkerColor('#f43f5e')" title="Merah Koreksi" class="w-4 h-4 rounded-full bg-rose-500 hover:scale-110 transition"></button>
+                <button onclick="setMarkerColor('#ffffff')" title="Putih Kapur" class="w-4 h-4 rounded-full bg-white hover:scale-110 transition"></button>
+                <button onclick="clearSketchCanvas()" class="ml-1 text-[10px] font-mono bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 px-2 py-0.5 rounded">
+                    Hapus
+                </button>
+            </div>
+
+            <!-- Navigasi Cepat & Lampu Studio / Reset Desk -->
+            <div class="flex items-center gap-1.5">
+                <a href="#karya" class="hidden md:inline-block px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">Karya</a>
+                <a href="#dokumentasi" class="hidden md:inline-block px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">Dokumentasi</a>
+                <a href="#kontak" class="hidden md:inline-block px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">Kontak</a>
+
+                <button id="btnStudioLamp" onclick="toggleStudioLamp()" title="Lampu Meja Studio (Siang/Malam) [L]" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/30 text-xs font-bold flex items-center gap-1 transition">
+                    <span>💡</span>
+                    <span class="hidden sm:inline">Lamp</span>
+                </button>
+
+                <button onclick="resetWorkbench()" title="Reset Meja Kerja & Coretan" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-bold transition">
+                    ↺ Reset
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MEJA KERJA UTAMA DESAINER (MAIN WORKBENCH)
+    ========================================================== -->
+    <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 space-y-16 relative z-10">
+
+        <!-- =========================================================
+             SECTION 1: HERO WORKBENCH (LANYARD ID CARD + MANILA FOLDER)
+        ========================================================== -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- KOLOM KIRI (4 KOLOM): 3D FLIPPABLE LANYARD ID CARD -->
+            <div class="lg:col-span-4 flex flex-col items-center">
+                <!-- Tali Lanyard & Pengait Metal -->
+                <div class="w-44 h-16 -mb-3 z-20 pointer-events-none select-none">
+                    <svg viewBox="0 0 180 75" class="w-full h-full overflow-visible drop-shadow">
+                        <path d="M48,-20 L78,44 L102,44 L132,-20" fill="none" stroke="#0f172a" stroke-width="16" stroke-linecap="round"/>
+                        <path d="M48,-20 L78,44 L102,44 L132,-20" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5 4"/>
+                        <rect x="76" y="38" width="28" height="15" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+                        <path d="M84,51 L84,67 C84,71 96,71 96,67 L96,51" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- Wrapper Mengayun + 3D Flip Scene -->
+                <div class="lanyard-swing w-full max-w-[310px] id-flip-scene">
+                    <div id="idFlipCard" class="id-flip-card cursor-pointer" onclick="flipIdCard(event)">
+
+                        <!-- SISI DEPAN ID CARD -->
+                        <div class="id-face bg-paper rounded-2xl shadow-desk border-2 border-slate-200 p-4 pt-5 relative">
+                            <div class="w-14 h-2.5 bg-matBlue rounded-full mx-auto mb-3 shadow-inner border border-slate-300"></div>
+
+                            <!-- Header Biru seperti Referensi 1 -->
+                            <div class="bg-blue-700 text-white text-center py-1.5 px-3 rounded-lg font-extrabold text-xs tracking-widest uppercase shadow-sm">
+                                GRAPHIC DESIGNER
+                            </div>
+
+                            <!-- Bingkai Foto + Tombol Unggah Foto -->
+                            <div class="mt-3 relative">
+                                <div class="aspect-square w-full rounded-xl bg-gradient-to-b from-sky-200 via-blue-200 to-blue-300 border-2 border-slate-300 overflow-hidden relative flex items-center justify-center shadow-inner">
+                                    <img id="profilePhotoImg" src="muka-izzul.png" alt="Ahmad Izzul Haq" class="w-full h-full object-cover">
+ 
+                                    <!-- Ilustrasi Avatar Desainer Berkacamata -->
+                                    <div id="avatarSvgWrapper" class="hidden w-full h-full flex flex-col items-center justify-center p-2">
+                                        <svg viewBox="0 0 180 180" class="w-36 h-36 drop-shadow">
+                                            <circle cx="90" cy="90" r="80" fill="#1e3a8a" opacity="0.14"/>
+                                            <path d="M34,176 C38,136 62,124 90,124 C118,124 142,136 146,176 Z" fill="#1d4ed8"/>
+                                            <path d="M72,124 L90,152 L108,124 Z" fill="#f1f5f9"/>
+                                            <rect x="78" y="104" width="24" height="24" rx="8" fill="#d99b66"/>
+                                            <rect x="58" y="45" width="64" height="72" rx="30" fill="#e0a672"/>
+                                            <path d="M55,72 C52,38 72,26 94,28 C116,30 128,45 125,72 C122,55 112,47 92,47 C72,47 60,55 55,72 Z" fill="#0f172a"/>
+                                            <rect x="63" y="71" width="23" height="17" rx="4" fill="#ffffff" fill-opacity="0.35" stroke="#0f172a" stroke-width="3"/>
+                                            <rect x="94" y="71" width="23" height="17" rx="4" fill="#ffffff" fill-opacity="0.35" stroke="#0f172a" stroke-width="3"/>
+                                            <line x1="86" y1="78" x2="94" y2="78" stroke="#0f172a" stroke-width="3"/>
+                                            <circle cx="74" cy="79" r="2.5" fill="#0f172a"/>
+                                            <circle cx="105" cy="79" r="2.5" fill="#0f172a"/>
+                                            <path d="M80,97 Q90,105 100,97" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
+                                        </svg>
+                                        <span class="font-mono text-[10px] font-bold bg-white/90 text-blue-950 px-2.5 py-0.5 rounded-full -mt-1">
+                                            SMK NEGERI 10 SURABAYA
+                                        </span>
+                                    </div>
+
+                                    <!-- Tombol Ganti Foto Real-Time -->
+                                    <label for="uploadPhotoInput" onclick="event.stopPropagation()" class="no-print absolute bottom-2 right-2 bg-slate-900/90 hover:bg-blue-700 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer shadow transition flex items-center gap-1">
+                                        <svg class="w-3.5 h-3.5 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+                                        <span>Ganti Foto</span>
+                                    </label>
+                                    <input type="file" id="uploadPhotoInput" accept="image/*" class="hidden" onclick="event.stopPropagation()">
+                                </div>
+
+                                <!-- Stiker Smiley Hitam Putih -->
+                                <div class="w-12 h-12 rounded-full bg-slate-950 border-2 border-white shadow-sticker flex items-center justify-center absolute -bottom-3 -left-2 -rotate-12 select-none">
+                                    <svg viewBox="0 0 36 36" class="w-8 h-8">
+                                        <circle cx="18" cy="18" r="14" fill="none" stroke="#ffffff" stroke-width="2"/>
+                                        <circle cx="13" cy="14" r="1.8" fill="#ffffff"/>
+                                        <circle cx="23" cy="14" r="1.8" fill="#ffffff"/>
+                                        <path d="M11,20 Q18,27 25,20" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Nama & Tagline Bawah ID Card -->
+                            <div class="mt-4 text-center">
+                                <h2 class="font-extrabold text-slate-900 text-lg tracking-tight">AHMAD IZZUL HAQ</h2>
+                                <p class="font-pixel text-[11px] text-blue-700 mt-0.5 tracking-wider">IS HERE BUDDY!</p>
+
+                                <div class="mt-3 pt-2 border-t border-dashed border-slate-300 flex items-center justify-between text-[10px] font-mono text-slate-500">
+                                    <span>3D & VISUAL ARTIST</span>
+                                    <span class="text-blue-700 font-bold">↻ Klik Balik</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SISI BELAKANG ID CARD (QR CODE + STEMPEL READY FOR COLLAB) -->
+                        <div class="id-face id-face-back absolute inset-0 bg-slate-900 text-white rounded-2xl shadow-desk border-2 border-blue-400/50 p-5 flex flex-col justify-between overflow-hidden">
+                            <div>
+                                <div class="w-14 h-2.5 bg-matBlue rounded-full mx-auto mb-3 border border-slate-600"></div>
+                                <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                                    <span class="font-pixel text-[11px] text-yellow-300">ID PELAJAR DKV</span>
+                                    <span class="font-mono text-[10px] text-cyan-300">SMKN 10 SBY</span>
+                                </div>
+                            </div>
+
+                            <div class="my-auto text-center py-2 relative">
+                                <div class="bg-white p-2.5 rounded-xl inline-block shadow-md">
+                                    <svg viewBox="0 0 100 100" class="w-28 h-28 text-slate-900" fill="currentColor">
+                                        <path d="M10,10 h26 v26 h-26 z M15,15 v16 h16 v-16 z M19,19 h8 v8 h-8 z"/>
+                                        <path d="M64,10 h26 v26 h-26 z M69,15 v16 h16 v-16 z M73,19 h8 v8 h-8 z"/>
+                                        <path d="M10,64 h26 v26 h-26 z M15,69 v16 h16 v-16 z M19,73 h8 v8 h-8 z"/>
+                                        <rect x="42" y="12" width="6" height="6"/><rect x="52" y="16" width="6" height="10"/>
+                                        <rect x="42" y="28" width="10" height="6"/><rect x="12" y="42" width="12" height="6"/>
+                                        <rect x="30" y="44" width="8" height="8"/><rect x="44" y="42" width="12" height="12"/>
+                                        <rect x="62" y="42" width="6" height="14"/><rect x="74" y="44" width="14" height="6"/>
+                                        <rect x="42" y="60" width="8" height="8"/><rect x="56" y="64" width="12" height="6"/>
+                                        <rect x="74" y="60" width="6" height="14"/><rect x="44" y="76" width="14" height="12"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Stempel Miring "READY FOR COLLAB" -->
+                                <div class="mt-2 inline-block border-2 border-emerald-400 text-emerald-300 font-pixel text-[10px] px-2.5 py-1 rounded -rotate-3 tracking-wider bg-emerald-950/60">
+                                    ★ READY FOR COLLAB ★
+                                </div>
+
+                                <p class="text-[11px] text-slate-300 mt-2">ahmadizzulhaq16@gmail.com</p>
+                                <p class="text-[11px] text-slate-400">+62 896-2307-3839</p>
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-700 flex items-center justify-between text-[10px] font-mono text-slate-400">
+                                <span>@reallygreatsite</span>
+                                <span class="text-yellow-300 font-bold">↻ Sisi Depan</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- KOLOM KANAN (8 KOLOM): MANILA FOLDER + VECTOR BOUNDING BOX HERO + MECHANICAL KEYBOARD -->
+            <div class="lg:col-span-8 mt-2 lg:mt-5">
+
+                <!-- Tab Folder Manila Cokelat -->
+                <div class="flex items-end pl-4 sm:pl-8">
+                    <div class="bg-manila border-t-2 border-x-2 border-amber-950/25 rounded-t-2xl px-5 py-2.5 shadow flex items-center gap-3">
+                        <span class="bg-teal-700 text-white font-pixel text-xs sm:text-sm px-3 py-1 rounded-md tracking-wider shadow-sm">
+                            PORTOFOLIO 2026
+                        </span>
+                        <span class="font-mono text-xs font-bold text-amber-950">SURABAYA, JAWA TIMUR</span>
+                    </div>
+                </div>
+
+                <!-- Badan Folder Manila -->
+                <div class="bg-manila rounded-3xl rounded-tl-none p-4 sm:p-7 shadow-desk border-2 border-amber-950/25 relative">
+
+                    <!-- Kertas Utama di Atas Folder -->
+                    <div class="bg-paper rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200 relative">
+                        <div class="washi-tape w-24 h-6 absolute -top-3 right-8 rotate-6 pointer-events-none"></div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="font-mono text-xs text-slate-500 font-bold">Halo, Perkenalkan nama saya</span>
+                            <span class="font-mono text-xs bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full font-bold">
+                                © ahmadizzulhaq 2026
+                            </span>
+                        </div>
+
+                        <!-- VECTOR BOUNDING BOX DENGAN 8 ANCHOR POINTS & KURSOR PANAH KUNING INTERAKTIF -->
+                        <div id="vectorHeroBox" onclick="cycleVectorTitleStyle()" title="Klik untuk ganti mode tampilan Vector Bounding Box!" class="relative inline-block border-2 border-blue-600 bg-blue-50/40 hover:bg-blue-50/80 px-4 py-3 rounded-sm mb-4 cursor-pointer transition select-none group">
+                            <!-- 8 Titik Anchor Putih (4 Sudut + 4 Tengah Sisi) -->
+                            <span class="w-2.5 h-2.5 bg-white border-2 border-blue-600 absolute -top-1.5 -left-1.5"></span>
+                            <span class="w-2.5 h-2.5 bg-white border-2 border-blue-600 absolute -top-1.5 left-1/2 -translate-x-1/2"></span>
+                            <span class="w-2.5 h-2.5 bg-white border-2 border-blue-600 absolute -top-1.5 -right-1.5"></span>
+                            <span class="w-2.5 h-2.5 bg-white border-2 border-blue-600 absolute top-1/2 -translate-y-1/2 -left-1.5"></span>
+                            <span class="w-2.5 h-2.5 bg-white border-2 border-blue-600 absolute top-1/2 -translate-y-1/2 -right-1.5"></span>
+                            <span class="w-2.5 h-2.5 bg-white border-2 border-blue-600 absolute -bottom-1.5 -left-1.5"></span>
+                            <span class="w-2.5 h-2.5 bg-white border-2 border-blue-600 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></span>
+                            <span class="w-2.5 h-2.5 bg-white border-2 border-blue-600 absolute -bottom-1.5 -right-1.5"></span>
+
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span id="heroPixelText" class="hero-pixel-fill font-pixel text-xl sm:text-3xl tracking-wider leading-none transition-all">
+                                    PORTO FOLIO
+                                </span>
+                                <span class="bg-pink-500 text-white font-pixel text-xs sm:text-sm px-2.5 py-1 rounded -rotate-3 shadow-sm">
+                                    2026
+                                </span>
+                            </div>
+
+                            <!-- Badge Mode di Atas Garis Bounding Box -->
+                            <span id="vectorModeLabel" class="absolute -top-5 left-0 bg-blue-600 text-white font-mono text-[9px] px-1.5 py-0.5 rounded-t">
+                                MODE: SOLID PIXEL (KLIK)
+                            </span>
+
+                            <!-- Kursor Panah Kuning khas Referensi 2 -->
+                            <svg viewBox="0 0 28 28" class="w-7 h-7 absolute -bottom-5 -right-4 drop-shadow group-hover:scale-110 transition-transform pointer-events-none">
+                                <polygon points="4,2 24,13 14,16 10,25" fill="#facc15" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            Ahmad Izzul Haq
+                        </h1>
+                        <p class="text-sm sm:text-base font-bold text-blue-800 mt-1">
+                            Graphic Designer & 3D Visual Artist • Siswa Desain Komunikasi Visual
+                        </p>
+
+                        <!-- Bio / Tentang Saya (Akurat dari CV & Portofolio) -->
+                        <div class="mt-4 pt-4 border-t border-slate-200 text-slate-700 text-sm sm:text-base leading-relaxed">
+                            <p>
+                                Saya memiliki minat dan ketertarikan pada bidang <strong>Desain Komunikasi Visual</strong>, khususnya dalam perancangan <strong>desain grafis</strong> dan <strong>visual tiga dimensi</strong>. Saya terbiasa mengolah ide menjadi karya visual yang komunikatif, estetis, dan memiliki pesan yang jelas, serta mampu bekerja secara mandiri maupun dalam tim.
+                            </p>
+                        </div>
+
+                        <!-- Tombol Cepat Salin Email/WA & Cetak PDF -->
+                        <div class="mt-6 flex flex-wrap items-center gap-2.5 no-print">
+                            <button onclick="copyContact('ahmadizzulhaq16@gmail.com', 'Email Utama')" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
+                                <span>✉ Salin Email</span>
+                            </button>
+                            <a href="https://wa.me/6289623073839" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow transition flex items-center gap-2">
+                                <span>☎ WhatsApp</span>
+                            </a>
+                            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs sm:text-sm transition flex items-center gap-2">
+                                <span>🖨 Cetak / PDF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- INTERACTIVE MECHANICAL KEYBOARD CLUSTER ("THE SOFTWARES") -->
+                    <div class="mt-6 bg-amber-950/12 rounded-2xl p-4 sm:p-5 border border-amber-950/15">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="ripped-paper inline-block px-4 py-1.5 -rotate-1">
+                                <span class="font-pixel text-xs sm:text-sm font-bold text-blue-950">THE SOFTWARES // MECHANICAL DECK</span>
+                            </div>
+                            <span class="font-mono text-[11px] text-amber-950 font-bold">
+                                Tekan tombol [1] [2] [3] atau [ESC] untuk suara
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                            <!-- Cluster 4 Keycaps Mekanikal (ESC + Ai + Canva + Blender) -->
+                            <div class="md:col-span-6 flex flex-wrap items-center gap-2.5 sm:gap-3 pb-2">
+                                <!-- Keycap ESC (Sound Toggle) -->
+                                <button id="keyEsc" onclick="toggleKeySound()" title="Toggle Suara Keycap Mekanikal" class="keycap-btn w-14 h-16 rounded-2xl bg-rose-500 border-2 border-rose-200 flex flex-col items-center justify-center text-white cursor-pointer select-none">
+                                    <span class="font-mono font-bold text-xs leading-none">ESC</span>
+                                    <span id="escSoundIcon" class="text-xs mt-1">🔊</span>
+                                </button>
+
+                                <!-- Keycap 1: Adobe Illustrator -->
+                                <button id="keyAi" onclick="selectSoftware('ai')" class="keycap-btn key-active-ring w-16 sm:w-20 h-16 sm:h-20 rounded-2xl bg-[#330000] border-2 border-[#ff9a00] flex flex-col items-center justify-center text-[#ff9a00] cursor-pointer select-none">
+                                    <span class="font-extrabold text-xl sm:text-2xl leading-none">Ai</span>
+                                    <span class="font-mono text-[9px] text-amber-200/80 mt-1">[1]</span>
+                                </button>
+
+                                <!-- Keycap 2: Canva -->
+                                <button id="keyCanva" onclick="selectSoftware('canva')" class="keycap-btn w-16 sm:w-20 h-16 sm:h-20 rounded-2xl bg-gradient-to-br from-indigo-600 via-cyan-500 to-teal-400 border-2 border-white/80 flex flex-col items-center justify-center text-white cursor-pointer select-none">
+                                    <span class="font-hand font-bold text-xl sm:text-2xl leading-none">Canva</span>
+                                    <span class="font-mono text-[9px] text-white/90 mt-1">[2]</span>
+                                </button>
+
+                                <!-- Keycap 3: Blender 3D -->
+                                <button id="keyBlender" onclick="selectSoftware('blender')" class="keycap-btn w-16 sm:w-20 h-16 sm:h-20 rounded-2xl bg-orange-500 border-2 border-orange-200 flex flex-col items-center justify-center text-white cursor-pointer select-none">
+                                    <svg viewBox="0 0 24 24" class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <circle cx="13" cy="14" r="5"/>
+                                        <circle cx="13" cy="14" r="1.5" fill="currentColor"/>
+                                        <path d="M10,10 L5,6 M13,9 L9,4 M8,14 L3,15" stroke-linecap="round"/>
+                                    </svg>
+                                    <span class="font-mono text-[9px] text-orange-100 mt-1">[3]</span>
+                                </button>
+                            </div>
+
+                            <!-- Layar Monitor Mini Spesifikasi Software -->
+                            <div class="md:col-span-6 bg-slate-900 text-white p-4 rounded-xl border-2 border-slate-700 shadow-inner">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span id="swName" class="font-bold text-sm text-yellow-300">Adobe Illustrator (Ai)</span>
+                                    <span id="swTag" class="font-mono text-[10px] bg-white/10 px-2 py-0.5 rounded text-cyan-300">DESAIN GRAFIS</span>
+                                </div>
+                                <p id="swDesc" class="text-xs text-slate-300 leading-relaxed">
+                                    Desain Grafis & Vektor: Merancang materi visual yang komunikatif dan estetis.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2: SMARTPHONE MOCKUP + LOOSE-LEAF PENDIDIKAN & PENGALAMAN + DRAGGABLE STICKY NOTE
+        ========================================================== -->
+        <section id="tentang" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- KOLOM KIRI (4 KOLOM): REALISTIC SMARTPHONE MOCKUP DENGAN 3 TAB INTERAKTIF -->
+            <div class="lg:col-span-4 flex justify-center">
+                <div class="desk-card w-full max-w-[300px] bg-slate-950 rounded-[2.5rem] p-3 shadow-desk border-[3px] border-slate-700 -rotate-2 relative">
+                    <!-- Dynamic Island -->
+                    <div class="w-24 h-4 bg-black rounded-full mx-auto mb-2 flex items-center justify-end px-2">
+                        <span class="w-2 h-2 rounded-full bg-blue-950 border border-blue-500/40"></span>
+                    </div>
+
+                    <!-- Layar HP -->
+                    <div class="bg-slate-900 text-white rounded-[1.85rem] overflow-hidden border border-slate-800">
+                        <!-- Top Bar -->
+                        <div class="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs">
+                            <span class="font-bold tracking-tight">@reallygreatsite</span>
+                            <span class="font-mono text-[10px] text-emerald-400">● ONLINE</span>
+                        </div>
+
+                        <!-- Profile Header -->
+                        <div class="p-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 p-0.5 shrink-0">
+                                    <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center font-pixel text-sm text-yellow-300">
+                                        AIH
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 text-center flex-1 text-[11px]">
+                                    <div>
+                                        <div class="font-extrabold text-white">04</div>
+                                        <div class="text-slate-400 text-[10px]">Karya</div>
+                                    </div>
+                                    <div>
+                                        <div class="font-extrabold text-white">DKV</div>
+                                        <div class="text-slate-400 text-[10px]">Jurusan</div>
+                                    </div>
+                                    <div>
+                                        <div class="font-extrabold text-white">SBY</div>
+                                        <div class="text-slate-400 text-[10px]">Kota</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 text-xs">
+                                <div class="font-bold text-white">Ahmad Izzul Haq</div>
+                                <div class="text-cyan-400 text-[11px]">Graphic Designer & 3D Visual Artist</div>
+                                <p class="text-slate-300 text-[11px] mt-1 leading-snug">
+                                    📍 Surabaya, Jawa Timur<br>
+                                    🏫 SMK Negeri 10 Surabaya
+                                </p>
+                            </div>
+
+                            <!-- 3 Tab Switcher di Layar HP: Profil | Kontak | QR -->
+                            <div class="grid grid-cols-3 gap-1 mt-3 bg-slate-800 p-1 rounded-xl text-[10px] font-bold">
+                                <button id="pTabFeed" onclick="switchPhoneTab('feed')" class="py-1 rounded-lg bg-blue-600 text-white transition">
+                                    Profil
+                                </button>
+                                <button id="pTabContact" onclick="switchPhoneTab('contact')" class="py-1 rounded-lg text-slate-400 hover:text-white transition">
+                                    Kontak
+                                </button>
+                                <button id="pTabQr" onclick="switchPhoneTab('qr')" class="py-1 rounded-lg text-slate-400 hover:text-white transition">
+                                    QR Code
+                                </button>
+                            </div>
+
+                            <!-- Tab 1: Profil & Mini Feed -->
+                            <div id="pPanelFeed" class="grid grid-cols-2 gap-2 mt-3">
+                                <a href="#karya" class="aspect-square rounded-xl bg-slate-800 border border-slate-700 p-2 flex flex-col justify-between hover:border-blue-400 transition">
+                                    <span class="text-[9px] font-mono text-orange-400">01 • 3D</span>
+                                    <span class="text-[11px] font-bold leading-tight">Gerobak Es Krim</span>
+                                </a>
+                                <a href="#karya" class="aspect-square rounded-xl bg-slate-800 border border-slate-700 p-2 flex flex-col justify-between hover:border-blue-400 transition">
+                                    <span class="text-[9px] font-mono text-purple-400">02 • 3D</span>
+                                    <span class="text-[11px] font-bold leading-tight">Gerobak</span>
+                                </a>
+                                <a href="#karya" class="aspect-square rounded-xl bg-white text-slate-900 p-2 flex flex-col justify-between hover:ring-2 ring-blue-400 transition">
+                                    <span class="text-[9px] font-mono text-slate-500">03 • LUKIS</span>
+                                    <span class="text-[11px] font-extrabold leading-tight">Stilasi Flora</span>
+                                </a>
+                                <a href="#karya" class="aspect-square rounded-xl bg-white text-slate-900 p-2 flex flex-col justify-between hover:ring-2 ring-blue-400 transition">
+                                    <span class="text-[9px] font-mono text-blue-700">04 • LUKIS</span>
+                                    <span class="text-[11px] font-extrabold leading-tight">Arsir Bulat</span>
+                                </a>
+                            </div>
+
+                            <!-- Tab 2: Quick Contact Card -->
+                            <div id="pPanelContact" class="hidden mt-3 space-y-2 text-[11px]">
+                                <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+                                    <div class="text-[9px] font-mono text-slate-400">EMAIL UTAMA</div>
+                                    <div class="font-bold text-cyan-300 break-all">ahmadizzulhaq16@gmail.com</div>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+                                    <div class="text-[9px] font-mono text-slate-400">WHATSAPP / TELP</div>
+                                    <div class="font-bold text-emerald-300">+62 896-2307-3839</div>
+                                </div>
+                                <button onclick="copyContact('+62 896-2307-3839', 'WhatsApp')" class="w-full py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+                                    Salin Nomor WA
+                                </button>
+                            </div>
+
+                            <!-- Tab 3: Mini QR Code -->
+                            <div id="pPanelQr" class="hidden mt-3 text-center bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+                                <div class="bg-white p-2 rounded-lg inline-block">
+                                    <svg viewBox="0 0 100 100" class="w-24 h-24 text-slate-900" fill="currentColor">
+                                        <path d="M10,10 h26 v26 h-26 z M15,15 v16 h16 v-16 z M19,19 h8 v8 h-8 z"/>
+                                        <path d="M64,10 h26 v26 h-26 z M69,15 v16 h16 v-16 z M73,19 h8 v8 h-8 z"/>
+                                        <path d="M10,64 h26 v26 h-26 z M15,69 v16 h16 v-16 z M19,73 h8 v8 h-8 z"/>
+                                        <rect x="42" y="14" width="8" height="8"/><rect x="44" y="42" width="12" height="12"/>
+                                        <rect x="64" y="44" width="14" height="8"/><rect x="44" y="72" width="14" height="14"/>
+                                    </svg>
+                                </div>
+                                <p class="font-mono text-[10px] text-yellow-300 mt-1.5">SCAN QUICK PORTFOLIO</p>
+                            </div>
+                        </div>
+
+                        <!-- Home Indicator -->
+                        <div class="py-2 flex justify-center">
+                            <div class="w-24 h-1 bg-slate-600 rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KOLOM TENGAH (5 KOLOM): LOOSE-LEAF PENDIDIKAN & PENGALAMAN -->
+            <div class="lg:col-span-5 desk-card grid-notebook rounded-2xl shadow-desk border border-slate-300 p-6 pt-8 relative rotate-[0.4deg]">
+                <!-- Lubang Ring Binder di Atas (seperti Referensi 2) -->
+                <div class="flex justify-evenly px-4 -mt-5 mb-4 pointer-events-none">
+                    <span class="w-4 h-4 rounded-full bg-matBlue shadow-inner border border-slate-400"></span>
+                    <span class="w-4 h-4 rounded-full bg-matBlue shadow-inner border border-slate-400"></span>
+                    <span class="w-4 h-4 rounded-full bg-matBlue shadow-inner border border-slate-400"></span>
+                    <span class="w-4 h-4 rounded-full bg-matBlue shadow-inner border border-slate-400"></span>
+                    <span class="w-4 h-4 rounded-full bg-matBlue shadow-inner border border-slate-400"></span>
+                    <span class="w-4 h-4 rounded-full bg-matBlue shadow-inner border border-slate-400"></span>
+                </div>
+
+                <!-- Binder Clip Pink -->
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                    <div class="w-7 h-3.5 border-2 border-slate-300 rounded-t-full -mb-0.5"></div>
+                    <div class="w-12 h-5 bg-clipPink rounded shadow border border-pink-600"></div>
+                </div>
+
+                <span class="font-pixel text-xs text-blue-700">EDUCATION & EXPERIENCE</span>
+                <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5 mb-4">Riwayat Pendidikan</h2>
+
+                <div class="space-y-4 relative before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-0.5 before:bg-blue-300">
+                    <!-- 1. SMK -->
+                    <div class="relative pl-6">
+                        <span class="w-4 h-4 rounded-full bg-blue-700 border-4 border-blue-100 absolute left-0 top-1 shadow"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-1">
+                            <h3 class="font-extrabold text-slate-900 text-base">SMK Negeri 10 Surabaya</h3>
+                            <span class="font-mono text-[11px] font-bold bg-blue-700 text-white px-2 py-0.5 rounded-full">2024 – Present</span>
+                        </div>
+                        <p class="text-xs font-semibold text-blue-800 mt-0.5">Desain Komunikasi Visual (DKV)</p>
+                    </div>
+
+                    <!-- 2. SMP (2021 - 2024 diperbaiki rapi) -->
+                    <div class="relative pl-6">
+                        <span class="w-4 h-4 rounded-full bg-slate-400 border-4 border-slate-100 absolute left-0 top-1"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-1">
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">SMP Negeri 19 Surabaya</h3>
+                            <span class="font-mono text-[11px] font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">2021 – 2024</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-0.5">Sekolah Menengah Pertama</p>
+                    </div>
+
+                    <!-- 3. SD -->
+                    <div class="relative pl-6">
+                        <span class="w-4 h-4 rounded-full bg-slate-400 border-4 border-slate-100 absolute left-0 top-1"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-1">
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">SD Klampis Ngasem 1 Surabaya</h3>
+                            <span class="font-mono text-[11px] font-semibold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">2015 – 2021</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-0.5">Sekolah Dasar</p>
+                    </div>
+                </div>
+
+                <!-- Pengalaman & Aktivitas -->
+                <div class="mt-6 pt-4 border-t-2 border-dashed border-slate-300">
+                    <h3 class="font-extrabold text-slate-900 text-base mb-2.5 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>
+                        <span>Pengalaman & Aktivitas</span>
+                    </h3>
+                    <ul class="space-y-2 text-xs text-slate-700">
+                        <li class="bg-white/95 p-2.5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-2">
+                            <span class="text-blue-700 font-bold">01.</span>
+                            <span>PKL di <strong>Teaching Factory DKV SMKN 10 Surabaya</strong> sebagai operator mesin dan helper</span>
+                        </li>
+                        <li class="bg-white/95 p-2.5 rounded-xl border border-slate-200 shadow-sm flex items-start gap-2">
+                            <span class="text-blue-700 font-bold">02.</span>
+                            <span>Kantor <strong>Fakultas Teknologi Industri dan Rekayasa Sistem ITS Surabaya</strong> sebagai tim desain dan fotografer event</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- KOLOM KANAN (3 KOLOM): DRAGGABLE STICKY NOTE & SKILL SUMMARY -->
+            <div class="lg:col-span-3 space-y-6">
+
+                <!-- DRAGGABLE STICKY NOTE: TUGAS SEKOLAH & CATATAN -->
+                <div id="draggableSticky" class="draggable-note bg-yellow-300 rounded-2xl shadow-desk border border-yellow-400 p-5 relative rotate-2">
+                    <div class="w-4 h-4 rounded-full bg-red-600 border-2 border-red-200 shadow mx-auto -mt-7 mb-2"></div>
+
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-hand font-bold text-xl text-amber-950">Tugas Sekolah & Catatan</span>
+                        <span class="font-mono text-[9px] bg-amber-950/15 text-amber-950 px-1.5 py-0.5 rounded font-bold">DRAG ME</span>
+                    </div>
+
+                    <ul class="space-y-2 text-xs text-amber-950">
+                        <li class="bg-yellow-200/85 p-2.5 rounded-xl border border-yellow-400/70">
+                            <strong>• Proyek 3D Blender:</strong> Membuat karakter 3D dari serial terkenal.
+                        </li>
+                        <li class="bg-yellow-200/85 p-2.5 rounded-xl border border-yellow-400/70">
+                            <strong>• Karya Seni Lukis:</strong> Membuat karya seni lukis seperti Nirmana, teknik arsir, dan stilasi.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kartu Ringkasan Keahlian -->
+                <div class="desk-card loose-leaf rounded-2xl shadow-desk border border-slate-300 p-5 relative -rotate-1">
+                    <div class="washi-tape-pink w-20 h-5 absolute -top-2.5 right-6 rotate-3"></div>
+                    <span class="font-pixel text-[11px] text-purple-700">CORE SKILLS</span>
+                    <h3 class="font-extrabold text-slate-900 text-base mt-0.5 mb-2.5">Kemampuan</h3>
+                    <div class="space-y-2 text-xs">
+                        <div class="bg-blue-50 p-2.5 rounded-xl border border-blue-200">
+                            <strong class="text-blue-950 block">Adobe Illustrator & Canva</strong>
+                            <span class="text-slate-700">Materi visual komunikatif, estetis, dan tata letak rapi.</span>
+                        </div>
+                        <div class="bg-orange-50 p-2.5 rounded-xl border border-orange-200">
+                            <strong class="text-orange-950 block">Blender 3D</strong>
+                            <span class="text-slate-700">Pembuatan objek, pencahayaan, dan visualisasi 3D.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: GALERI KARYA INTERAKTIF (4 KARTU + BLENDER VIEWPORT & LOUPE)
+        ========================================================== -->
+        <section id="karya" class="pt-4">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-slate-950/80 border border-white/25 px-3.5 py-1.5 rounded-xl mb-2">
+                        <span class="font-pixel text-white text-sm sm:text-base">CONTENTS</span>
+                        <span class="font-pixel text-yellow-300 text-sm sm:text-base">>>>></span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white drop-shadow">
+                        Galeri Karya & Inspeksi Interaktif
+                    </h2>
+                    <p class="text-xs sm:text-sm text-blue-100 mt-1">
+                        Klik kartu karya untuk membuka <strong>Blender Wireframe Viewport</strong> (Karya 3D) atau <strong>Kaca Pembesar Loupe 2.5x</strong> (Karya Seni Lukis).
+                    </p>
+                </div>
+
+                <!-- Filter Kategori -->
+                <div class="flex flex-wrap gap-2 no-print" id="filterBar">
+                    <button data-cat="all" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-yellow-300 text-slate-900 shadow transition">
+                        Semua Karya (04)
+                    </button>
+                    <button data-cat="3d" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition">
+                        Desain 3D (Blender)
+                    </button>
+                    <button data-cat="seni" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition">
+                        Seni Lukis & Nirmana
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Kartu Karya dengan Binder Clips -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 pt-3">
+
+                <!-- KARYA 01: 3D MODEL GERobak ES KRIM -->
+                <article data-cat="3d" onclick="openLightbox('icecream')" class="work-card desk-card cursor-pointer loose-leaf rounded-2xl shadow-desk border border-slate-300 p-4 pt-6 flex flex-col justify-between relative -rotate-1 group">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                        <div class="w-6 h-3 border-2 border-slate-300 rounded-t-full -mb-0.5"></div>
+                        <div class="w-11 h-5 bg-clipPink rounded shadow border border-pink-600"></div>
+                    </div>
+
+                    <div>
+                        <div class="aspect-[4/3] w-full rounded-xl bg-slate-800 overflow-hidden relative border border-slate-300 shadow-inner p-2">
+                            <img src="3d-model-gerobak-eskrim.jpg" alt="3D Model Gerobak Es Krim" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-2 right-2 bg-orange-500 text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded">3D BLENDER</span>
+                        </div>
+
+                        <div class="mt-3">
+                            <span class="font-pixel text-xs text-blue-700">01</span>
+                            <h3 class="font-extrabold text-slate-900 text-base mt-0.5">3D Model Gerobak Es Krim</h3>
+                            <p class="text-xs text-slate-600 mt-1 line-clamp-2">
+                                Visualisasi 3D gerobak es krim dengan detail kanopi, badan, dan roda.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-2 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-blue-700">
+                        <span>Buka Viewport 3D</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </article>
+
+                <!-- KARYA 02: 3D MODEL GERobak -->
+                <article data-cat="3d" onclick="openLightbox('house')" class="work-card desk-card cursor-pointer loose-leaf rounded-2xl shadow-desk border border-slate-300 p-4 pt-6 flex flex-col justify-between relative rotate-1 group">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                        <div class="w-6 h-3 border-2 border-slate-300 rounded-t-full -mb-0.5"></div>
+                        <div class="w-11 h-5 bg-clipPurple rounded shadow border border-purple-700"></div>
+                    </div>
+
+                    <div>
+                        <div class="aspect-[4/3] w-full rounded-xl bg-slate-800 overflow-hidden relative border border-slate-300 shadow-inner p-2">
+                            <img src="3d-model-gerobak.jpg" alt="3D Model Gerobak" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-2 right-2 bg-orange-500 text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded">3D BLENDER</span>
+                        </div>
+
+                        <div class="mt-3">
+                            <span class="font-pixel text-xs text-purple-700">02</span>
+                            <h3 class="font-extrabold text-slate-900 text-base mt-0.5">3D Model Gerobak</h3>
+                            <p class="text-xs text-slate-600 mt-1 line-clamp-2">
+                                Visualisasi 3D gerobak sebagai studi objek dan properti.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-2 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-purple-700">
+                        <span>Buka Viewport 3D</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </article>
+
+                <!-- KARYA 03: STILASI FLORA -->
+                <article data-cat="seni" onclick="openLightbox('stilasi')" class="work-card desk-card cursor-pointer loose-leaf rounded-2xl shadow-desk border border-slate-300 p-4 pt-6 flex flex-col justify-between relative -rotate-[0.8deg] group">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                        <div class="w-6 h-3 border-2 border-slate-300 rounded-t-full -mb-0.5"></div>
+                        <div class="w-11 h-5 bg-clipPink rounded shadow border border-pink-600"></div>
+                    </div>
+
+                    <div>
+                        <div class="aspect-[4/3] w-full rounded-xl bg-white overflow-hidden relative border-2 border-slate-800 shadow-inner p-1">
+                            <img src="stilasi-flora.jpg" alt="Stilasi Flora" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-2 right-2 bg-slate-900 text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded">SENI LUKIS</span>
+                        </div>
+
+                        <div class="mt-3">
+                            <span class="font-pixel text-xs text-slate-800">03</span>
+                            <h3 class="font-extrabold text-slate-900 text-base mt-0.5">Stilasi Flora</h3>
+                            <p class="text-xs text-slate-600 mt-1 line-clamp-2">
+                                Ilustrasi stilasi flora dengan pola organik.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-2 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-slate-800">
+                        <span>Inspeksi + Loupe 2.5x</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </article>
+
+                <!-- KARYA 04: ARSIR BULAT -->
+                <article data-cat="seni" onclick="openLightbox('nirmana')" class="work-card desk-card cursor-pointer loose-leaf rounded-2xl shadow-desk border border-slate-300 p-4 pt-6 flex flex-col justify-between relative rotate-[0.9deg] group">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                        <div class="w-6 h-3 border-2 border-slate-300 rounded-t-full -mb-0.5"></div>
+                        <div class="w-11 h-5 bg-clipPurple rounded shadow border border-purple-700"></div>
+                    </div>
+
+                    <div>
+                        <div class="aspect-[4/3] w-full rounded-xl bg-white overflow-hidden relative border-2 border-slate-800 shadow-inner p-1">
+                            <img src="arsir-bulat.jpg" alt="Arsir Bulat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-2 right-2 bg-blue-700 text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded">SENI LUKIS</span>
+                        </div>
+
+                        <div class="mt-3">
+                            <span class="font-pixel text-xs text-blue-700">04</span>
+                            <h3 class="font-extrabold text-slate-900 text-base mt-0.5">Arsir Bulat</h3>
+                            <p class="text-xs text-slate-600 mt-1 line-clamp-2">
+                                Karya seni dengan teknik arsir pada bentuk bulat.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-2 border-t border-slate-200 flex items-center justify-between text-xs font-bold text-blue-700">
+                        <span>Inspeksi + Loupe 2.5x</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3B: DOKUMENTASI KEGIATAN & PENGALAMAN
+        ========================================================== -->
+        <section id="dokumentasi" class="pt-4">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-slate-950/80 border border-white/25 px-3.5 py-1.5 rounded-xl mb-2">
+                        <span class="font-pixel text-white text-sm sm:text-base">DOCUMENTATION</span>
+                        <span class="font-pixel text-yellow-300 text-sm sm:text-base">>>>></span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white drop-shadow">
+                        Dokumentasi Kegiatan & Pengalaman
+                    </h2>
+                    <p class="text-xs sm:text-sm text-blue-100 mt-1">
+                        Kumpulan foto kegiatan, penghargaan, dan dokumentasi pengalaman yang pernah diikuti.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+
+                <figure class="desk-card loose-leaf rounded-2xl shadow-desk border border-slate-300 overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                        <img src="3d-model-plankton.jpeg" alt="Model 3D Plankton" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <figcaption class="p-3">
+                        <span class="font-pixel text-xs text-blue-700">01</span>
+                        <h3 class="font-extrabold text-slate-900 text-sm mt-0.5">Model 3D Plankton</h3>
+                        <p class="text-xs text-slate-600 mt-1">Visualisasi 3D organisme plankton sebagai karya eksplorasi pemodelan tiga dimensi.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="desk-card loose-leaf rounded-2xl shadow-desk border border-slate-300 overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                        <img src="inovator-awards-badanrisetinovasi.jpeg" alt="Inovator Awards - Badan Riset dan Inovasi" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <figcaption class="p-3">
+                        <span class="font-pixel text-xs text-blue-700">02</span>
+                        <h3 class="font-extrabold text-slate-900 text-sm mt-0.5">Inovator Awards — BRIN</h3>
+                        <p class="text-xs text-slate-600 mt-1">Dokumentasi penghargaan Inovator dari Badan Riset dan Inovasi Nasional.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="desk-card loose-leaf rounded-2xl shadow-desk border border-slate-300 overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                        <img src="kuliah-tamu-ftirs.jpeg" alt="Kuliah Tamu FTIRS" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <figcaption class="p-3">
+                        <span class="font-pixel text-xs text-blue-700">03</span>
+                        <h3 class="font-extrabold text-slate-900 text-sm mt-0.5">Kuliah Tamu FTIRS</h3>
+                        <p class="text-xs text-slate-600 mt-1">Kegiatan kuliah tamu di Fakultas Teknik Industri dan Rekayasa Sistem.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="desk-card loose-leaf rounded-2xl shadow-desk border border-slate-300 overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                        <img src="National-Taiwan-University-of-Science-and-Technology-prof-sigit.jpeg" alt="NTUST bersama Prof. Sigit" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <figcaption class="p-3">
+                        <span class="font-pixel text-xs text-blue-700">04</span>
+                        <h3 class="font-extrabold text-slate-900 text-sm mt-0.5">Kedatangan NTUST</h3>
+                        <p class="text-xs text-slate-600 mt-1">Prof. Sigit menyambut para tamu dari NTUST.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="desk-card loose-leaf rounded-2xl shadow-desk border border-slate-300 overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                        <img src="pembuatan-logo-nusantara-coffee.jpeg" alt="Pembuatan Logo Nusantara Coffee" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <figcaption class="p-3">
+                        <span class="font-pixel text-xs text-blue-700">05</span>
+                        <h3 class="font-extrabold text-slate-900 text-sm mt-0.5">Logo Nusantara Coffee</h3>
+                        <p class="text-xs text-slate-600 mt-1">Proses desain logo untuk brand Nusantara Coffee.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="desk-card loose-leaf rounded-2xl shadow-desk border border-slate-300 overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                        <img src="perjanjian-kerja-sama-FTIRS-dan-BRIN.jpeg" alt="Perjanjian Kerja Sama FTIRS dan BRIN" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <figcaption class="p-3">
+                        <span class="font-pixel text-xs text-blue-700">06</span>
+                        <h3 class="font-extrabold text-slate-900 text-sm mt-0.5">MoU FTIRS & BRIN</h3>
+                        <p class="text-xs text-slate-600 mt-1">Penandatanganan perjanjian kerja sama antara FTIRS dan BRIN.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="desk-card loose-leaf rounded-2xl shadow-desk border border-slate-300 overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                        <img src="poster-senam.jpeg" alt="Poster Senam" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <figcaption class="p-3">
+                        <span class="font-pixel text-xs text-blue-700">07</span>
+                        <h3 class="font-extrabold text-slate-900 text-sm mt-0.5">Poster Senam</h3>
+                        <p class="text-xs text-slate-600 mt-1">Desain poster kegiatan senam.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="desk-card loose-leaf rounded-2xl shadow-desk border border-slate-300 overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                        <img src="postingan-apresiasi-lomba-karaoke.jpeg" alt="Apresiasi Lomba Karaoke" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <figcaption class="p-3">
+                        <span class="font-pixel text-xs text-blue-700">08</span>
+                        <h3 class="font-extrabold text-slate-900 text-sm mt-0.5">Apresiasi Lomba Karaoke</h3>
+                        <p class="text-xs text-slate-600 mt-1">Postingan apresiasi untuk lomba karaoke.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="desk-card loose-leaf rounded-2xl shadow-desk border border-slate-300 overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                        <img src="postingan-energy-executive-awards.jpeg" alt="Energy Executive Awards" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <figcaption class="p-3">
+                        <span class="font-pixel text-xs text-blue-700">09</span>
+                        <h3 class="font-extrabold text-slate-900 text-sm mt-0.5">Energy Executive Awards</h3>
+                        <p class="text-xs text-slate-600 mt-1">Dokumentasi penghargaan Energy Executive.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="desk-card loose-leaf rounded-2xl shadow-desk border border-slate-300 overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                        <img src="postingan-turut-berduka-cita.jpeg" alt="Turut Berduka Cita" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <figcaption class="p-3">
+                        <span class="font-pixel text-xs text-blue-700">10</span>
+                        <h3 class="font-extrabold text-slate-900 text-sm mt-0.5">Turut Berduka Cita</h3>
+                        <p class="text-xs text-slate-600 mt-1">Postingan ucapan turut berduka cita.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="desk-card loose-leaf rounded-2xl shadow-desk border border-slate-300 overflow-hidden flex flex-col">
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200">
+                        <img src="tanya-tanya-seputar-maba.jpeg" alt="Tanya Jawab Seputar Maba" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+                    </div>
+                    <figcaption class="p-3">
+                        <span class="font-pixel text-xs text-blue-700">11</span>
+                        <h3 class="font-extrabold text-slate-900 text-sm mt-0.5">Tanya Jawab Seputar Maba</h3>
+                        <p class="text-xs text-slate-600 mt-1">Sesi tanya jawab untuk mahasiswa baru.</p>
+                    </figcaption>
+                </figure>
+
+
+
+
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 4: KONTAK LENGKAP & KARTU PIN "SCAN IT"
+        ========================================================== -->
+        <section id="kontak" class="pt-4">
+            <div class="loose-leaf rounded-3xl shadow-desk border-2 border-slate-300 p-6 sm:p-10 relative overflow-hidden">
+                <div class="hidden sm:block absolute -top-3 right-20 w-7 h-16 border-4 border-slate-400 rounded-full pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="ripped-paper inline-block px-5 py-2 -rotate-1">
+                            <span class="font-pixel text-sm sm:text-base font-bold text-slate-900">CONTACT* // HUBUNGI SAYA</span>
+                        </div>
+
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                            Siap Berkolaborasi dalam Proyek Desain Grafis & Visual 3D
+                        </h2>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Berdomisili di <strong>Surabaya, Jawa Timur</strong>. Silakan hubungi saya melalui email, WhatsApp, maupun media sosial di bawah ini:
+                        </p>
+
+                        <div class="space-y-3">
+                            <!-- Email Utama & Alternatif -->
+                            <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold shrink-0">@</div>
+                                        <div>
+                                            <div class="text-[10px] font-mono text-slate-500 uppercase">Email Utama (Portofolio)</div>
+                                            <a href="mailto:ahmadizzulhaq16@gmail.com" class="font-bold text-sm text-slate-900 hover:text-blue-700 break-all">
+                                                ahmadizzulhaq16@gmail.com
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <button onclick="copyContact('ahmadizzulhaq16@gmail.com', 'Email Utama')" class="no-print px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-700 hover:text-white text-slate-800 text-xs font-bold transition">
+                                        Salin
+                                    </button>
+                                </div>
+
+                                <div class="pt-2 border-t border-dashed border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold shrink-0">✉</div>
+                                        <div>
+                                            <div class="text-[10px] font-mono text-slate-500 uppercase">Email Alternatif (CV)</div>
+                                            <a href="mailto:ahmadizzulhaq@gmail.com" class="font-bold text-sm text-slate-900 hover:text-blue-700 break-all">
+                                                ahmadizzulhaq@gmail.com
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <button onclick="copyContact('ahmadizzulhaq@gmail.com', 'Email Alternatif')" class="no-print px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-700 hover:text-white text-slate-800 text-xs font-bold transition">
+                                        Salin
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Telepon / WhatsApp -->
+                            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold shrink-0">☎</div>
+                                    <div>
+                                        <div class="text-[10px] font-mono text-slate-500 uppercase">Telepon / WhatsApp</div>
+                                        <a href="https://wa.me/6289623073839" target="_blank" rel="noopener" class="font-bold text-sm sm:text-base text-slate-900 hover:text-emerald-700">
+                                            +62 896-2307-3839
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2 no-print">
+                                    <button onclick="copyContact('+62 896-2307-3839', 'Nomor Telepon')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+                                        Salin
+                                    </button>
+                                    <a href="https://wa.me/6289623073839" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                                        Chat WA
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Social Media & Lokasi -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="flex items-center justify-between gap-2 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                                    <div>
+                                        <div class="text-[10px] font-mono text-slate-500 uppercase">Social Media</div>
+                                        <span class="font-bold text-sm text-slate-900">@reallygreatsite</span>
+                                    </div>
+                                    <button onclick="copyContact('@reallygreatsite', 'Social Media')" class="no-print px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-purple-700 hover:text-white text-xs font-bold transition">
+                                        Salin
+                                    </button>
+                                </div>
+
+                                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                                    <div class="text-[10px] font-mono text-slate-500 uppercase">Lokasi</div>
+                                    <span class="font-bold text-sm text-slate-900">Surabaya, Jawa Timur</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Pin Biru "SCAN IT" -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="bg-white p-5 rounded-2xl shadow-sticker border-2 border-slate-200 max-w-[260px] w-full text-center relative rotate-2">
+                            <div class="w-5 h-5 rounded-full bg-blue-600 border-2 border-blue-200 shadow-md mx-auto -mt-8 mb-3"></div>
+                            <span class="font-pixel text-xs text-slate-800 tracking-widest">SCAN IT</span>
+
+                            <a href="https://wa.me/6289623073839" target="_blank" rel="noopener" class="block my-3 p-3 bg-blue-50 rounded-xl border border-blue-200 hover:bg-blue-100 transition group">
+                                <svg viewBox="0 0 100 100" class="w-36 h-36 mx-auto text-blue-700 group-hover:scale-105 transition-transform" fill="currentColor">
+                                    <path d="M10,10 h26 v26 h-26 z M15,15 v16 h16 v-16 z M19,19 h8 v8 h-8 z"/>
+                                    <path d="M64,10 h26 v26 h-26 z M69,15 v16 h16 v-16 z M73,19 h8 v8 h-8 z"/>
+                                    <path d="M10,64 h26 v26 h-26 z M15,69 v16 h16 v-16 z M19,73 h8 v8 h-8 z"/>
+                                    <rect x="42" y="12" width="6" height="6"/><rect x="52" y="16" width="6" height="10"/>
+                                    <rect x="42" y="28" width="10" height="6"/><rect x="12" y="42" width="12" height="6"/>
+                                    <rect x="30" y="44" width="8" height="8"/><rect x="44" y="42" width="12" height="12"/>
+                                    <rect x="62" y="42" width="6" height="14"/><rect x="74" y="44" width="14" height="6"/>
+                                    <rect x="42" y="60" width="8" height="8"/><rect x="56" y="64" width="12" height="6"/>
+                                    <rect x="74" y="60" width="6" height="14"/><rect x="44" y="76" width="14" height="12"/>
+                                </svg>
+                            </a>
+
+                            <p class="font-pixel text-[11px] text-slate-900">TERIMA KASIH</p>
+                            <p class="font-mono text-[10px] text-slate-500 mt-0.5">PORTOFOLIO • AHMAD IZZUL HAQ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         MODAL INSPEKSI KARYA (BLENDER VIEWPORT + LOUPE 2.5X)
+    ========================================================== -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm no-print">
+        <div class="loose-leaf max-w-2xl w-full rounded-3xl shadow-2xl border-2 border-slate-300 p-5 sm:p-7 relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeLightbox()" aria-label="Tutup modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900 hover:bg-rose-600 text-white font-bold flex items-center justify-center transition shadow z-20">
+                ✕
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span id="lbBadge" class="font-pixel text-xs bg-blue-700 text-white px-3 py-1 rounded-lg">KATEGORI</span>
+                <span id="lbMeta" class="font-mono text-xs font-bold text-slate-600">Tools</span>
+            </div>
+
+            <h3 id="lbTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Judul Karya</h3>
+
+            <!-- Kontainer Pratinjau Karya + Loupe Lens -->
+            <div id="lbStage" class="my-4 rounded-2xl overflow-hidden border-2 border-slate-300 bg-slate-800 shadow-inner relative select-none">
+                <div id="lbPreview" class="transition-transform duration-200 origin-center"></div>
+
+                <!-- Kaca Pembesar Loupe 2.5x (Untuk Karya Seni Lukis) -->
+                <div id="loupeLens" class="hidden pointer-events-none absolute w-36 h-36 rounded-full border-4 border-yellow-400 shadow-2xl overflow-hidden bg-white z-20" style="box-shadow: 0 0 0 2px #0f172a, 0 12px 28px rgba(0,0,0,0.5);">
+                    <div id="loupeInner" class="w-full h-full origin-top-left"></div>
+                </div>
+            </div>
+
+            <!-- KONTROL SPESIAL UNTUK KARYA 3D (RENDER / CLAY / WIREFRAME + PERSPECTIVE SLIDER) -->
+            <div id="controls3D" class="hidden mb-4 bg-slate-900 text-white p-3.5 rounded-2xl border border-slate-700 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-mono text-[11px] text-cyan-300 font-bold">BLENDER VIEWPORT SHADING:</span>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="setViewportMode('render')" id="vpRender" class="vp-btn px-2.5 py-1 rounded-lg bg-orange-500 text-white font-bold text-xs transition">
+                            Render Mode
+                        </button>
+                        <button onclick="setViewportMode('clay')" id="vpClay" class="vp-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-xs transition">
+                            Clay Matcap
+                        </button>
+                        <button onclick="setViewportMode('wireframe')" id="vpWire" class="vp-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-xs transition">
+                            Wireframe Mesh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 text-xs font-mono">
+                    <span class="text-slate-400 shrink-0">3D Tilt / Orbit:</span>
+                    <input id="orbitSlider" type="range" min="-18" max="18" value="0" oninput="updateOrbitTilt(this.value)" class="w-full accent-orange-500 cursor-pointer">
+                    <span id="orbitVal" class="text-yellow-300 w-10 text-right">0°</span>
+                </div>
+            </div>
+
+            <!-- KONTROL SPESIAL UNTUK KARYA SENI LUKIS (LOUPE 2.5X TOGGLE) -->
+            <div id="controlsSeni" class="hidden mb-4 bg-slate-900 text-white p-3.5 rounded-2xl border border-slate-700 flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs">
+                    <span class="font-bold text-yellow-300 block">🔍 Kaca Pembesar (Loupe 2.5x)</span>
+                    <span class="text-slate-300 text-[11px]">Arahkan kursor di atas karya untuk melihat detail titik & arsiran.</span>
+                </div>
+                <button id="toggleLoupeBtn" onclick="toggleLoupeMode()" class="px-3.5 py-1.5 rounded-xl bg-yellow-300 text-slate-950 font-bold text-xs shadow transition">
+                    Loupe: AKTIF
+                </button>
+            </div>
+
+            <!-- Deskripsi Karya -->
+            <div class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                <p id="lbDesc"></p>
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+                    <div class="font-bold text-xs text-blue-950 uppercase mb-0.5">Catatan Teknik & Proses:</div>
+                    <p id="lbNote" class="text-xs text-slate-700"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         STIKER NOTIFIKASI TOAST
+    ========================================================== -->
+    <div id="stickerToast" class="fixed bottom-20 right-5 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 bg-yellow-300 text-slate-950 px-4 py-2.5 rounded-xl shadow-sticker border-2 border-slate-900 flex items-center gap-2 font-pixel text-xs -rotate-2">
+        <span class="bg-slate-950 text-yellow-300 px-1.5 py-0.5 rounded">INFO</span>
+        <span id="stickerToastText" class="font-sans font-bold text-xs">Tersalin ke clipboard</span>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT ENGINE (WORKBENCH TOOLS, AUDIO, VIEWPORT & LOUPE)
+    ========================================================== -->
+    <script>
+        /* ---------------------------------------------------------
+           1. LIVE CURSOR COORDINATES & STUDIO LAMP SPOTLIGHT
+        ---------------------------------------------------------- */
+        const cursorCoordsEl = document.getElementById('cursorCoords');
+        window.addEventListener('mousemove', (e) => {
+            const x = String(Math.round(e.clientX)).padStart(3, '0');
+            const y = String(Math.round(e.clientY)).padStart(3, '0');
+            cursorCoordsEl.textContent = `X:${x} Y:${y}`;
+            document.documentElement.style.setProperty('--lamp-x', `${e.clientX}px`);
+            document.documentElement.style.setProperty('--lamp-y', `${e.clientY}px`);
+        });
+
+        function toggleStudioLamp() {
+            document.body.classList.toggle('studio-night');
+            const isNight = document.body.classList.contains('studio-night');
+            showStickerToast(isNight ? 'Mode Lampu Studio Malam aktif' : 'Mode Pencahayaan Siang aktif');
+            playMechanicalClick(460);
+        }
+
+        /* ---------------------------------------------------------
+           2. FLOATING STUDIO TOOLS: [V] SELECT, [P] SKETCH, [M] CALIPER
+        ---------------------------------------------------------- */
+        let currentTool = 'select';
+        let markerColor = '#38bdf8';
+        const sketchCanvas = document.getElementById('sketchCanvas');
+        const sketchCtx = sketchCanvas.getContext('2d');
+        const caliperCanvas = document.getElementById('caliperCanvas');
+        const caliperCtx = caliperCanvas.getContext('2d');
+
+        function resizeOverlayCanvases() {
+            // Simpan gambar sketsa sebelum resize
+            const temp = document.createElement('canvas');
+            temp.width = sketchCanvas.width;
+            temp.height = sketchCanvas.height;
+            if (temp.width > 0 && temp.height > 0) temp.getContext('2d').drawImage(sketchCanvas, 0, 0);
+
+            sketchCanvas.width = window.innerWidth;
+            sketchCanvas.height = window.innerHeight;
+            caliperCanvas.width = window.innerWidth;
+            caliperCanvas.height = window.innerHeight;
+
+            if (temp.width > 0 && temp.height > 0) sketchCtx.drawImage(temp, 0, 0);
+        }
+        window.addEventListener('resize', resizeOverlayCanvases);
+        resizeOverlayCanvases();
+
+        function setStudioTool(tool) {
+            currentTool = tool;
+            document.body.classList.remove('tool-sketch', 'tool-measure');
+            const badge = document.getElementById('activeToolBadge');
+            const colorBar = document.getElementById('sketchColorBar');
+
+            // Reset style tombol dock
+            document.querySelectorAll('.studio-tool-btn').forEach(btn => {
+                btn.className = 'studio-tool-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-xs flex items-center gap-1.5 transition';
+            });
+
+            colorBar.classList.add('hidden');
+            colorBar.classList.remove('flex');
+            caliperCtx.clearRect(0, 0, caliperCanvas.width, caliperCanvas.height);
+
+            if (tool === 'select') {
+                document.getElementById('btnToolSelect').className = 'studio-tool-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs flex items-center gap-1.5 shadow transition';
+                badge.textContent = '[V] SELECT';
+            } else if (tool === 'sketch') {
+                document.body.classList.add('tool-sketch');
+                document.getElementById('btnToolSketch').className = 'studio-tool-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow transition';
+                badge.textContent = '[P] MARKER';
+                colorBar.classList.remove('hidden');
+                colorBar.classList.add('flex');
+                showStickerToast('Mode Marker: Coret-coret sketsa langsung di atas meja!');
+            } else if (tool === 'measure') {
+                document.body.classList.add('tool-measure');
+                document.getElementById('btnToolMeasure').className = 'studio-tool-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-yellow-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow transition';
+                badge.textContent = '[M] CALIPER';
+                showStickerToast('Mode Caliper: Tarik garis untuk mengukur jarak (px & cm)');
+            }
+            playMechanicalClick(420);
+        }
+
+        function setMarkerColor(color) {
+            markerColor = color;
+            playMechanicalClick(500);
+        }
+
+        function clearSketchCanvas() {
+            sketchCtx.clearRect(0, 0, sketchCanvas.width, sketchCanvas.height);
+            showStickerToast('Coretan sketsa dibersihkan');
+        }
+
+        // Sketch Drawing Logic (Mouse & Touch)
+        let isDrawing = false;
+        sketchCanvas.addEventListener('pointerdown', (e) => {
+            if (currentTool !== 'sketch') return;
+            isDrawing = true;
+            sketchCtx.beginPath();
+            sketchCtx.moveTo(e.clientX, e.clientY);
+        });
+        sketchCanvas.addEventListener('pointermove', (e) => {
+            if (!isDrawing || currentTool !== 'sketch') return;
+            sketchCtx.lineWidth = 3.5;
+            sketchCtx.lineCap = 'round';
+            sketchCtx.lineJoin = 'round';
+            sketchCtx.strokeStyle = markerColor;
+            sketchCtx.lineTo(e.clientX, e.clientY);
+            sketchCtx.stroke();
+        });
+        sketchCanvas.addEventListener('pointerup', () => { isDrawing = false; });
+
+        // Caliper / CAD Dimension Measurement Logic
+        let isMeasuring = false;
+        let mStartX = 0, mStartY = 0;
+
+        caliperCanvas.addEventListener('pointerdown', (e) => {
+            if (currentTool !== 'measure') return;
+            isMeasuring = true;
+            mStartX = e.clientX;
+            mStartY = e.clientY;
+        });
+
+        caliperCanvas.addEventListener('pointermove', (e) => {
+            if (!isMeasuring || currentTool !== 'measure') return;
+            drawCaliperLine(mStartX, mStartY, e.clientX, e.clientY);
+        });
+
+        caliperCanvas.addEventListener('pointerup', (e) => {
+            if (!isMeasuring) return;
+            isMeasuring = false;
+            drawCaliperLine(mStartX, mStartY, e.clientX, e.clientY);
+        });
+
+        function drawCaliperLine(x1, y1, x2, y2) {
+            caliperCtx.clearRect(0, 0, caliperCanvas.width, caliperCanvas.height);
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const distPx = Math.round(Math.hypot(dx, dy));
+            const distCm = (distPx / 37.8).toFixed(2); // Standar 96 DPI (~37.8 px/cm)
+
+            // Garis proyeksi siku X & Y putus-putus
+            caliperCtx.save();
+            caliperCtx.setLineDash([4, 4]);
+            caliperCtx.strokeStyle = 'rgba(125, 211, 252, 0.65)';
+            caliperCtx.lineWidth = 1.2;
+            caliperCtx.beginPath();
+            caliperCtx.moveTo(x1, y1);
+            caliperCtx.lineTo(x2, y1);
+            caliperCtx.lineTo(x2, y2);
+            caliperCtx.stroke();
+            caliperCtx.restore();
+
+            // Garis utama Caliper Kuning
+            caliperCtx.strokeStyle = '#facc15';
+            caliperCtx.lineWidth = 2;
+            caliperCtx.beginPath();
+            caliperCtx.moveTo(x1, y1);
+            caliperCtx.lineTo(x2, y2);
+            caliperCtx.stroke();
+
+            // Titik ujung
+            [ [x1, y1], [x2, y2] ].forEach(([px, py]) => {
+                caliperCtx.fillStyle = '#facc15';
+                caliperCtx.beginPath();
+                caliperCtx.arc(px, py, 4, 0, Math.PI * 2);
+                caliperCtx.fill();
+            });
+
+            // Label Dimensi di Tengah Garis
+            const midX = (x1 + x2) / 2;
+            const midY = (y1 + y2) / 2;
+            const label = `${distPx} px  (${distCm} cm)`;
+            caliperCtx.font = 'bold 12px "Space Mono", monospace';
+            const textW = caliperCtx.measureText(label).width + 16;
+
+            caliperCtx.fillStyle = '#0f172a';
+            caliperCtx.strokeStyle = '#facc15';
+            caliperCtx.lineWidth = 1.5;
+            caliperCtx.beginPath();
+            caliperCtx.roundRect(midX - textW / 2, midY - 14, textW, 24, 6);
+            caliperCtx.fill();
+            caliperCtx.stroke();
+
+            caliperCtx.fillStyle = '#fde047';
+            caliperCtx.textAlign = 'center';
+            caliperCtx.textBaseline = 'middle';
+            caliperCtx.fillText(label, midX, midY - 2);
+        }
+
+        /* ---------------------------------------------------------
+           3. LANYARD ID CARD FLIP & PHOTO UPLOAD
+        ---------------------------------------------------------- */
+        function flipIdCard(event) {
+            if (event.target.closest('label') || event.target.tagName === 'INPUT') return;
+            document.getElementById('idFlipCard').classList.toggle('is-flipped');
+            playMechanicalClick(520);
+        }
+
+        document.getElementById('uploadPhotoInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = document.getElementById('profilePhotoImg');
+                img.src = ev.target.result;
+                img.classList.remove('hidden');
+                document.getElementById('avatarSvgWrapper').classList.add('hidden');
+                showStickerToast('Foto ID Card berhasil diperbarui!');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        /* ---------------------------------------------------------
+           4. VECTOR BOUNDING BOX HERO CYCLE
+        ---------------------------------------------------------- */
+        let vectorModeIdx = 0;
+        const vectorModes = [
+            { cls: 'hero-pixel-fill font-pixel text-xl sm:text-3xl tracking-wider leading-none transition-all', label: 'MODE: SOLID PIXEL (KLIK)' },
+            { cls: 'hero-pixel-wireframe font-pixel text-xl sm:text-3xl tracking-wider leading-none transition-all', label: 'MODE: VECTOR WIREFRAME (KLIK)' },
+            { cls: 'hero-pixel-neon font-pixel text-xl sm:text-3xl tracking-wider leading-none transition-all', label: 'MODE: NEON BLUEPRINT (KLIK)' }
+        ];
+
+        function cycleVectorTitleStyle() {
+            vectorModeIdx = (vectorModeIdx + 1) % vectorModes.length;
+            const textEl = document.getElementById('heroPixelText');
+            const labelEl = document.getElementById('vectorModeLabel');
+            textEl.className = vectorModes[vectorModeIdx].cls;
+            labelEl.textContent = vectorModes[vectorModeIdx].label;
+            playMechanicalClick(540);
+        }
+
+        /* ---------------------------------------------------------
+           5. MECHANICAL KEYBOARD CLUSTER & WEB AUDIO SFX
+        ---------------------------------------------------------- */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function toggleKeySound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('escSoundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            const escBtn = document.getElementById('keyEsc');
+            escBtn.classList.add('key-pressed');
+            setTimeout(() => escBtn.classList.remove('key-pressed'), 120);
+            showStickerToast(soundEnabled ? 'Suara Keycap Mekanikal: ON' : 'Suara Keycap: MUTE');
+        }
+
+        function playMechanicalClick(freq = 360) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(85, audioCtx.currentTime + 0.045);
+                gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.05);
+            } catch (e) {}
+        }
+
+        const softwareSpecs = {
+            ai: {
+                keyId: 'keyAi',
+                name: 'Adobe Illustrator (Ai)',
+                tag: 'DESAIN GRAFIS & VEKTOR',
+                desc: 'Desain Grafis & Vektor: Merancang materi visual yang komunikatif dan estetis.',
+                freq: 380
+            },
+            canva: {
+                keyId: 'keyCanva',
+                name: 'Canva Design Studio',
+                tag: 'LAYOUT & SOCIAL MEDIA',
+                desc: 'Layout & Social Media Design: Menyusun presentasi, poster, dan konten visual cepat & rapi.',
+                freq: 440
+            },
+            blender: {
+                keyId: 'keyBlender',
+                name: 'Blender 3D',
+                tag: 'PEMODELAN & VISUAL 3D',
+                desc: 'Pemodelan & Visualisasi 3D: Kemampuan dasar pembuatan objek, pencahayaan, dan rendering 3D.',
+                freq: 310
+            }
+        };
+
+        function selectSoftware(key) {
+            const spec = softwareSpecs[key];
+            if (!spec) return;
+            ['keyAi', 'keyCanva', 'keyBlender'].forEach(id => {
+                document.getElementById(id).classList.remove('key-active-ring', 'key-pressed');
+            });
+            const btn = document.getElementById(spec.keyId);
+            btn.classList.add('key-active-ring', 'key-pressed');
+            setTimeout(() => btn.classList.remove('key-pressed'), 120);
+
+            document.getElementById('swName').textContent = spec.name;
+            document.getElementById('swTag').textContent = spec.tag;
+            document.getElementById('swDesc').textContent = spec.desc;
+            playMechanicalClick(spec.freq);
+        }
+
+        // Keyboard Shortcuts Global
+        window.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            const k = e.key.toLowerCase();
+            if (k === 'v') setStudioTool('select');
+            if (k === 'p') setStudioTool('sketch');
+            if (k === 'm') setStudioTool('measure');
+            if (k === 'l') toggleStudioLamp();
+            if (e.key === '1') selectSoftware('ai');
+            if (e.key === '2') selectSoftware('canva');
+            if (e.key === '3') selectSoftware('blender');
+            if (e.key === 'Escape') {
+                if (!document.getElementById('lightboxModal').classList.contains('hidden')) {
+                    closeLightbox();
+                } else {
+                    toggleKeySound();
+                }
+            }
+        });
+
+        /* ---------------------------------------------------------
+           6. SMARTPHONE MOCKUP 3-TAB SWITCHER
+        ---------------------------------------------------------- */
+        function switchPhoneTab(tab) {
+            const tabs = ['feed', 'contact', 'qr'];
+            const btnIds = { feed: 'pTabFeed', contact: 'pTabContact', qr: 'pTabQr' };
+            const panelIds = { feed: 'pPanelFeed', contact: 'pPanelContact', qr: 'pPanelQr' };
+
+            tabs.forEach(t => {
+                const btn = document.getElementById(btnIds[t]);
+                const panel = document.getElementById(panelIds[t]);
+                if (t === tab) {
+                    btn.className = 'py-1 rounded-lg bg-blue-600 text-white transition';
+                    panel.classList.remove('hidden');
+                    if (t === 'feed') panel.classList.add('grid');
+                } else {
+                    btn.className = 'py-1 rounded-lg text-slate-400 hover:text-white transition';
+                    panel.classList.add('hidden');
+                    panel.classList.remove('grid');
+                }
+            });
+            playMechanicalClick(490);
+        }
+
+        /* ---------------------------------------------------------
+           7. DRAGGABLE STICKY NOTE & RESET WORKBENCH
+        ---------------------------------------------------------- */
+        const stickyNote = document.getElementById('draggableSticky');
+        let isDragging = false, sStartX = 0, sStartY = 0, sOffsetX = 0, sOffsetY = 0;
+
+        stickyNote.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            sStartX = e.clientX - sOffsetX;
+            sStartY = e.clientY - sOffsetY;
+            stickyNote.setPointerCapture(e.pointerId);
+        });
+        stickyNote.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            sOffsetX = e.clientX - sStartX;
+            sOffsetY = e.clientY - sStartY;
+            stickyNote.style.transform = `translate(${sOffsetX}px, ${sOffsetY}px) rotate(1deg)`;
+        });
+        stickyNote.addEventListener('pointerup', (e) => {
+            isDragging = false;
+            stickyNote.releasePointerCapture(e.pointerId);
+        });
+
+        function resetWorkbench() {
+            sOffsetX = 0;
+            sOffsetY = 0;
+            stickyNote.style.transform = '';
+            clearSketchCanvas();
+            caliperCtx.clearRect(0, 0, caliperCanvas.width, caliperCanvas.height);
+            document.body.classList.remove('studio-night');
+            setStudioTool('select');
+            showStickerToast('Meja kerja dikembalikan ke posisi awal!');
+        }
+
+        /* ---------------------------------------------------------
+           8. GALERI KARYA, BLENDER VIEWPORT & LOUPE 2.5X MODAL
+        ---------------------------------------------------------- */
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-btn').forEach(b => {
+                    b.className = 'cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition';
+                });
+                btn.className = 'cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-yellow-300 text-slate-900 shadow transition';
+
+                const cat = btn.getAttribute('data-cat');
+                document.querySelectorAll('.work-card').forEach(card => {
+                    if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+                playMechanicalClick(410);
+            });
+        });
+
+        const lightboxData = {
+            icecream: {
+                type: '3d',
+                badge: '3D BLENDER',
+                meta: 'Blender 3D • Product & Prop Modeling',
+                title: '3D Model Gerobak Es Krim',
+                img: '3d-model-gerobak-eskrim.jpg',
+                desc: 'Visualisasi 3D gerobak es krim dengan detail kanopi, badan, dan roda.',
+                note: 'Gunakan tombol Render Mode, Clay Matcap, atau Wireframe Mesh di atas untuk menginspeksi topologi mesh objek 3D.',
+                svg: `
+                    <svg viewBox="0 0 400 230" class="w-full h-56 sm:h-64">
+                        <rect width="400" height="230" fill="#2b2f36"/>
+                        <ellipse cx="200" cy="204" rx="135" ry="12" fill="#181a1f" opacity="0.8"/>
+                        <path d="M68,66 C68,26 332,26 332,66 Z" fill="#991b1b"/>
+                        <path d="M68,66 L332,66 L320,73 L80,73 Z" fill="#f87171"/>
+                        <rect x="98" y="72" width="7" height="82" fill="#94a3b8"/>
+                        <rect x="112" y="72" width="5" height="82" fill="#64748b"/>
+                        <rect x="283" y="72" width="5" height="82" fill="#64748b"/>
+                        <rect x="295" y="72" width="7" height="82" fill="#94a3b8"/>
+                        <polygon points="184,120 202,120 193,142" fill="#b45309"/><circle cx="193" cy="114" r="9.5" fill="#f8fafc"/>
+                        <polygon points="212,120 230,120 221,142" fill="#b45309"/><circle cx="221" cy="114" r="9.5" fill="#ec4899"/>
+                        <polygon points="240,120 258,120 249,142" fill="#b45309"/><circle cx="249" cy="114" r="9.5" fill="#451a03"/>
+                        <rect x="132" y="136" width="144" height="24" rx="3" fill="#c2410c"/>
+                        <text x="204" y="152" text-anchor="middle" fill="#fed7aa" font-family="sans-serif" font-size="13" font-weight="bold" letter-spacing="2">ICE CREAM</text>
+                        <rect x="80" y="158" width="240" height="7" fill="#1d4ed8"/>
+                        <rect x="98" y="165" width="204" height="26" fill="#1e3a8a"/>
+                        <circle cx="146" cy="188" r="24" fill="#0f172a" stroke="#334155" stroke-width="4"/>
+                        <circle cx="146" cy="188" r="15" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="131" y1="188" x2="161" y2="188" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="146" y1="173" x2="146" y2="203" stroke="#94a3b8" stroke-width="2"/>
+                        <circle cx="254" cy="188" r="24" fill="#0f172a" stroke="#334155" stroke-width="4"/>
+                        <circle cx="254" cy="188" r="15" fill="none" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="239" y1="188" x2="269" y2="188" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="254" y1="173" x2="254" y2="203" stroke="#94a3b8" stroke-width="2"/>
+                    </svg>
+                `
+            },
+            house: {
+                type: '3d',
+                badge: '3D BLENDER',
+                meta: 'Blender 3D • Architectural Visualization',
+                title: '3D Model Gerobak',
+                img: '3d-model-gerobak.jpg',
+                desc: 'Visualisasi 3D gerobak sebagai studi objek dan properti.',
+                note: 'Eksplorasi tata ruang arsitektur 3D dan pencahayaan. Coba mode Clay Matcap untuk melihat pencahayaan volumetrik tanpa warna.',
+                svg: `
+                    <svg viewBox="0 0 400 230" class="w-full h-56 sm:h-64">
+                        <rect width="400" height="230" fill="#32373d"/>
+                        <polygon points="28,54 372,60 386,92 22,86" fill="#6b4416"/>
+                        <rect x="46" y="86" width="300" height="96" fill="#0d3b1e"/>
+                        <rect x="66" y="104" width="116" height="50" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+                        <rect x="70" y="138" width="58" height="14" fill="#be123c"/>
+                        <rect x="73" y="129" width="18" height="9" rx="3" fill="#1d4ed8"/>
+                        <rect x="95" y="130" width="28" height="8" rx="3" fill="#eab308"/>
+                        <rect x="198" y="104" width="34" height="68" fill="#1f1610"/>
+                        <rect x="240" y="146" width="102" height="30" fill="#14291b"/>
+                        <line x1="240" y1="146" x2="342" y2="146" stroke="#451a03" stroke-width="4"/>
+                        <rect x="262" y="124" width="18" height="16" fill="#94a3b8"/>
+                        <rect x="262" y="140" width="18" height="18" fill="#92400e"/>
+                        <rect x="298" y="124" width="18" height="16" fill="#94a3b8"/>
+                        <rect x="298" y="140" width="18" height="18" fill="#92400e"/>
+                        <rect x="42" y="178" width="308" height="12" fill="#1c140d"/>
+                    </svg>
+                `
+            },
+            stilasi: {
+                type: 'seni',
+                badge: 'SENI LUKIS / MANUAL',
+                meta: 'Drawing Pen • Teknik Arsir & Stilasi',
+                title: 'Stilasi Flora',
+                img: 'stilasi-flora.jpg',
+                desc: 'Ilustrasi stilasi flora dengan pola organik.',
+                note: 'Arahkan kursor di atas karya untuk memakai kaca pembesar Loupe 2.5x guna melihat detail garis arsir dan titik.',
+                svg: `
+                    <svg viewBox="0 0 400 230" class="w-full h-56 sm:h-64 bg-white">
+                        <rect width="400" height="230" fill="#ffffff"/>
+                        <path d="M0,0 L185,0 Q135,85 0,115 Z" fill="url(#hatchPat)" stroke="#0f172a" stroke-width="2.5"/>
+                        <path d="M400,0 L215,0 Q275,100 400,130 Z" fill="url(#dotPat)" stroke="#0f172a" stroke-width="2.5"/>
+                        <path d="M0,230 L200,230 Q145,145 0,125 Z" fill="url(#dotPat)" stroke="#0f172a" stroke-width="2.5"/>
+                        <path d="M400,230 L215,230 Q268,140 400,145 Z" fill="url(#hatchPat)" stroke="#0f172a" stroke-width="2.5"/>
+                        <g transform="translate(200,118)">
+                            <ellipse cx="0" cy="-48" rx="18" ry="44" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+                            <ellipse cx="0" cy="48" rx="18" ry="44" fill="url(#hatchPat)" stroke="#0f172a" stroke-width="3"/>
+                            <ellipse cx="-48" cy="0" rx="44" ry="18" fill="url(#dotPat)" stroke="#0f172a" stroke-width="3"/>
+                            <ellipse cx="48" cy="0" rx="44" ry="18" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+                            <ellipse cx="-34" cy="-34" rx="15" ry="38" transform="rotate(-45 -34 -34)" fill="#0f172a"/>
+                            <ellipse cx="34" cy="34" rx="15" ry="38" transform="rotate(-45 34 34)" fill="#0f172a"/>
+                            <ellipse cx="34" cy="-34" rx="15" ry="38" transform="rotate(45 34 -34)" fill="url(#hatchPat)" stroke="#0f172a" stroke-width="2.5"/>
+                            <ellipse cx="-34" cy="34" rx="15" ry="38" transform="rotate(45 -34 34)" fill="url(#dotPat)" stroke="#0f172a" stroke-width="2.5"/>
+                            <circle cx="0" cy="0" r="18" fill="#0f172a"/>
+                            <circle cx="0" cy="0" r="6" fill="#ffffff"/>
+                        </g>
+                    </svg>
+                `
+            },
+            nirmana: {
+                type: 'seni',
+                badge: 'NIRMANA DWIMATRA',
+                meta: 'Teknik Stippling (Dotwork) & Komposisi Bidang',
+                title: 'Arsir Bulat',
+                img: 'arsir-bulat.jpg',
+                desc: 'Karya seni dengan teknik arsir pada bentuk bulat.',
+                note: 'Gunakan Loupe 2.5x untuk mengamati kepadatan titik-titik stippling serta ritme skala lingkaran di setiap panel.',
+                svg: `
+                    <svg viewBox="0 0 400 230" class="w-full h-56 sm:h-64 bg-white">
+                        <rect width="400" height="230" fill="#ffffff"/>
+                        <rect x="14" y="12" width="180" height="98" fill="none" stroke="#0f172a" stroke-width="3"/>
+                        <rect x="206" y="12" width="180" height="98" fill="none" stroke="#0f172a" stroke-width="3"/>
+                        <rect x="14" y="120" width="180" height="98" fill="none" stroke="#0f172a" stroke-width="3"/>
+                        <rect x="206" y="120" width="180" height="98" fill="none" stroke="#0f172a" stroke-width="3"/>
+                        <path d="M14,42 Q100,15 194,55" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        <circle cx="48" cy="64" r="18" fill="#0f172a"/>
+                        <circle cx="88" cy="58" r="12" fill="#0f172a"/><circle cx="88" cy="58" r="4" fill="#fff"/>
+                        <circle cx="134" cy="70" r="15" fill="#0f172a"/>
+                        <circle cx="168" cy="88" r="13" fill="#0f172a"/>
+                        <path d="M206,55 Q300,90 386,46" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        <circle cx="242" cy="64" r="17" fill="#0f172a"/>
+                        <circle cx="288" cy="54" r="13" fill="#0f172a"/>
+                        <circle cx="328" cy="72" r="18" fill="#0f172a"/>
+                        <circle cx="362" cy="36" r="10" fill="#0f172a"/>
+                        <path d="M14,160 Q110,132 194,175" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        <circle cx="52" cy="178" r="16" fill="#0f172a"/>
+                        <circle cx="96" cy="164" r="11" fill="#0f172a"/>
+                        <circle cx="156" cy="190" r="15" fill="#0f172a"/>
+                        <path d="M206,175 Q300,136 386,172" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        <circle cx="248" cy="160" r="14" fill="#0f172a"/>
+                        <circle cx="296" cy="182" r="18" fill="#0f172a"/>
+                        <circle cx="350" cy="190" r="15" fill="#0f172a"/>
+                        <g fill="#0f172a">
+                            <circle cx="34" cy="24" r="1.5"/><circle cx="64" cy="28" r="1.5"/><circle cx="114" cy="32" r="1.5"/>
+                            <circle cx="144" cy="28" r="1.5"/><circle cx="172" cy="38" r="1.5"/><circle cx="232" cy="32" r="1.5"/>
+                            <circle cx="268" cy="35" r="1.5"/><circle cx="312" cy="34" r="1.5"/><circle cx="38" cy="136" r="1.5"/>
+                            <circle cx="82" cy="138" r="1.5"/><circle cx="136" cy="142" r="1.5"/><circle cx="236" cy="204" r="1.5"/>
+                        </g>
+                    </svg>
+                `
+            }
+        };
+
+        const lbModal = document.getElementById('lightboxModal');
+        const lbStage = document.getElementById('lbStage');
+        const lbPreview = document.getElementById('lbPreview');
+        const loupeLens = document.getElementById('loupeLens');
+        const loupeInner = document.getElementById('loupeInner');
+        let activeLightboxType = '3d';
+        let loupeEnabled = true;
+
+        function openLightbox(key) {
+            const item = lightboxData[key];
+            if (!item) return;
+            activeLightboxType = item.type;
+
+            document.getElementById('lbBadge').textContent = item.badge;
+            document.getElementById('lbMeta').textContent = item.meta;
+            document.getElementById('lbTitle').textContent = item.title;
+            if (item.img) {
+                const imgTag = `<img src="${item.img}" alt="${item.title}" class="w-full h-56 sm:h-64 object-cover">`;
+                lbPreview.innerHTML = imgTag;
+                loupeInner.innerHTML = imgTag;
+            } else {
+                lbPreview.innerHTML = item.svg;
+                loupeInner.innerHTML = item.svg;
+            }
+            document.getElementById('lbDesc').textContent = item.desc;
+            document.getElementById('lbNote').textContent = item.note;
+
+            // Reset Viewport & Loupe
+            setViewportMode('render');
+            document.getElementById('orbitSlider').value = 0;
+            updateOrbitTilt(0);
+            loupeLens.classList.add('hidden');
+
+            if (item.type === '3d') {
+                document.getElementById('controls3D').classList.remove('hidden');
+                document.getElementById('controlsSeni').classList.add('hidden');
+            } else {
+                document.getElementById('controls3D').classList.add('hidden');
+                document.getElementById('controlsSeni').classList.remove('hidden');
+                loupeEnabled = true;
+                document.getElementById('toggleLoupeBtn').textContent = 'Loupe: AKTIF';
+            }
+
+            lbModal.classList.remove('hidden');
+            lbModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            playMechanicalClick(490);
+        }
+
+        function closeLightbox() {
+            lbModal.classList.add('hidden');
+            lbModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        lbModal.addEventListener('click', (e) => {
+            if (e.target === lbModal) closeLightbox();
+        });
+
+        // Blender Viewport Shading Switcher (Render / Clay / Wireframe)
+        function setViewportMode(mode) {
+            lbStage.classList.remove('viewport-clay', 'viewport-wireframe');
+            document.querySelectorAll('.vp-btn').forEach(b => {
+                b.className = 'vp-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-xs transition';
+            });
+
+            if (mode === 'render') {
+                document.getElementById('vpRender').className = 'vp-btn px-2.5 py-1 rounded-lg bg-orange-500 text-white font-bold text-xs transition';
+            } else if (mode === 'clay') {
+                lbStage.classList.add('viewport-clay');
+                document.getElementById('vpClay').className = 'vp-btn px-2.5 py-1 rounded-lg bg-slate-200 text-slate-950 font-bold text-xs transition';
+            } else if (mode === 'wireframe') {
+                lbStage.classList.add('viewport-wireframe');
+                document.getElementById('vpWire').className = 'vp-btn px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs transition';
+            }
+            playMechanicalClick(460);
+        }
+
+        // 3D Perspective Orbit Tilt
+        function updateOrbitTilt(deg) {
+            document.getElementById('orbitVal').textContent = `${deg}°`;
+            lbPreview.style.transform = `perspective(800px) rotateY(${deg}deg) scale(${deg == 0 ? 1 : 1.03})`;
+        }
+
+        // Loupe 2.5x Magnifier untuk Karya Seni Lukis
+        function toggleLoupeMode() {
+            loupeEnabled = !loupeEnabled;
+            document.getElementById('toggleLoupeBtn').textContent = loupeEnabled ? 'Loupe: AKTIF' : 'Loupe: NONAKTIF';
+            if (!loupeEnabled) loupeLens.classList.add('hidden');
+        }
+
+        lbStage.addEventListener('mousemove', (e) => {
+            if (activeLightboxType !== 'seni' || !loupeEnabled) return;
+            const rect = lbStage.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const lensSize = 144; // w-36 = 144px
+            const zoom = 2.5;
+
+            loupeLens.classList.remove('hidden');
+            loupeLens.style.left = `${x - lensSize / 2}px`;
+            loupeLens.style.top = `${y - lensSize / 2}px`;
+
+            loupeInner.style.width = `${rect.width}px`;
+            loupeInner.style.height = `${rect.height}px`;
+            loupeInner.style.transform = `translate(${-x * zoom + lensSize / 2}px, ${-y * zoom + lensSize / 2}px) scale(${zoom})`;
+        });
+
+        lbStage.addEventListener('mouseleave', () => {
+            loupeLens.classList.add('hidden');
+        });
+
+        /* ---------------------------------------------------------
+           9. COPY CONTACT & STICKER TOAST
+        ---------------------------------------------------------- */
+        let toastTimer;
+        function copyContact(text, label) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            try {
+                document.execCommand('copy');
+                showStickerToast(`${label} berhasil disalin!`);
+                playMechanicalClick(560);
+            } catch (err) {
+                showStickerToast(`Gagal menyalin ${label}`);
+            }
+            document.body.removeChild(el);
+        }
+
+        function showStickerToast(msg) {
+            const toast = document.getElementById('stickerToast');
+            document.getElementById('stickerToastText').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
